@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FAF8F3"/>
+      <stop offset="100%" stop-color="#EFECE4"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4AF37"/>
+      <stop offset="50%" stop-color="#B8860B"/>
+      <stop offset="100%" stop-color="#8B6508"/>
+    </linearGradient>
+    <filter id="hardShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="8" dy="8" stdDeviation="0" flood-color="#1E1B18"/>
+    </filter>
+  </defs>
+
+  <!-- Background Shield Box -->
+  <rect x="24" y="24" width="464" height="464" rx="40" fill="url(#bgGlow)" stroke="#1E1B18" stroke-width="12" filter="url(#hardShadow)"/>
+
+  <!-- Inner Mesh Orbit Rings -->
+  <circle cx="256" cy="256" r="160" fill="none" stroke="#B8860B" stroke-width="4" stroke-dasharray="12 12" opacity="0.4"/>
+  <circle cx="256" cy="256" r="110" fill="none" stroke="#1E1B18" stroke-width="3" opacity="0.25"/>
+
+  <!-- Central Octagonal Sovereign Node -->
+  <polygon points="256,120 352,160 392,256 352,352 256,392 160,352 120,256 160,160" 
+           fill="url(#goldGrad)" stroke="#1E1B18" stroke-width="10"/>
+
+  <!-- Mixnet Relay Lines -->
+  <line x1="256" y1="120" x2="256" y2="392" stroke="#1E1B18" stroke-width="6"/>
+  <line x1="120" y1="256" x2="392" y2="256" stroke="#1E1B18" stroke-width="6"/>
+  <line x1="160" y1="160" x2="352" y2="352" stroke="#1E1B18" stroke-width="4" stroke-dasharray="6 6"/>
+  <line x1="352" y1="160" x2="160" y2="352" stroke="#1E1B18" stroke-width="4" stroke-dasharray="6 6"/>
+
+  <!-- Vertex Node Points -->
+  <circle cx="256" cy="120" r="14" fill="#FAF8F3" stroke="#1E1B18" stroke-width="6"/>
+  <circle cx="352" cy="160" r="14" fill="#FAF8F3" stroke="#1E1B18" stroke-width="6"/>
+  <circle cx="392" cy="256" r="14" fill="#FAF8F3" stroke="#1E1B18" stroke-width="6"/>
+  <circle cx="352" cy="352" r="14" fill="#FAF8F3" stroke="#1E1B18" stroke-width="6"/>
+  <circle cx="256" cy="392" r="14" fill="#FAF8F3" stroke="#1E1B18" stroke-width="6"/>
+  <circle cx="160" cy="352" r="14" fill="#FAF8F3" stroke="#1E1B18" stroke-width="6"/>
+  <circle cx="120" cy="256" r="14" fill="#FAF8F3" stroke="#1E1B18" stroke-width="6"/>
+  <circle cx="160" cy="160" r="14" fill="#FAF8F3" stroke="#1E1B18" stroke-width="6"/>
+
+  <!-- Core Center Seal -->
+  <circle cx="256" cy="256" r="32" fill="#1E1B18"/>
+  <text x="256" y="268" font-family="'JetBrains Mono', monospace" font-size="34" font-weight="900" fill="#D4AF37" text-anchor="middle">☵</text>
+</svg>

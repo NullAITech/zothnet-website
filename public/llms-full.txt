@@ -1,0 +1,26 @@
+# ZothNet: Complete Technical Architecture & Sovereign Protocol Specification
+Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform (https://nullai.tech)
+Website: https://zothnet.nullai.tech
+
+## 1. Network Topology & Invariants
+- **Transport**: UDP with RFC 5389 STUN NAT traversal for reflexive WAN address discovery.
+- **Routing Protocol**: Kademlia Distributed Hash Table (DHT) with iterative alpha=3 concurrent lookups.
+- **Onion Routing**: Sphinx 3-hop cryptographic packet peeling. Each hop computes ephemeral ECDH shared secrets; no intermediate hop knows both origin and destination.
+- **Frame Invariant**: Constant 1,280-byte MTU wire frames. Every packet is padded with cryptographically secure random bytes to eliminate traffic analysis fingerprinting.
+- **GossipSub v1.1**: Topic subscription with bounded degree D=6 and peer scoring to eliminate broadcast storms.
+
+## 2. Vaelor L1 Account-Lattice DAG
+- **Consensus**: Asynchronous dual-state account lattices (similar to Nano / Block-Lattice).
+- **Finality**: Under 20 milliseconds without global proof-of-work mining or transaction pools.
+- **Gas**: Exactly $0.00 forever.
+- **Conservation Law**: delta(A) + delta(B) = 0.
+- **Double-Spend Prevention**: Monotonic nonce tracking on the account's frontier block signed with Ed25519.
+
+## 3. Storage & Name Service
+- **CAS Merkle Swarm**: Files chunked into 1,280-byte content-addressed blocks with SHA-256 digests.
+- **ZNS**: Decentralized sovereign .zoth domain name resolution gossiped across the mesh.
+
+## 4. Client Platforms
+- **Android**: Signed APK running native Go arm64 daemon inside an isolated background service with an embedded WebKit UI (`downloads/zothnet-arm64.apk`).
+- **Linux**: Standalone ELF executable running web dashboard on `http://127.0.0.1:9900` (`downloads/zothnet-linux-amd64`).
+- **Web**: In-browser simulator and workstation directly at `https://zothnet.nullai.tech`.

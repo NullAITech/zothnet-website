@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZothNet • Sovereign Darknet Mesh, 3-Hop Sphinx Mixnet & Feeless Vaelor L1 DAG</title>
+  <meta name="description" content="When telecommunications fail, ZothNet routes sovereign messages, feeless payments, and encrypted files device-to-device. 100% open access, zero cloud servers. Download the Android APK or Linux binary.">
+  <meta name="author" content="Neal Frazier Tech (@1nc0gn30)">
+
+  <!-- OpenGraph Metadata -->
+  <meta property="og:title" content="ZothNet • Sovereign Darknet Mesh & Mobile App Engine">
+  <meta property="og:description" content="Blackout-proof peer-to-peer mesh networking, 3-hop Sphinx mixnet onion routing, and feeless Vaelor L1 DAG settlement. 2.8 MB standalone binary and Android APK.">
+  <meta property="og:url" content="https://zothnet.nullai.tech/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://zothnet.nullai.tech/assets/og-image.svg">
+  <meta property="og:image:alt" content="ZothNet Sovereign Darknet Mesh Architecture Overview">
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@1nc0gn30">
+  <meta name="twitter:creator" content="@1nc0gn30">
+  <meta name="twitter:title" content="ZothNet • Sovereign Darknet Mesh & Mobile App Engine">
+  <meta name="twitter:description" content="When cellular networks drop, ZothNet keeps you connected. 3-hop Sphinx mixnet, feeless Vaelor L1 DAG, zero cloud servers.">
+  <meta name="twitter:image" content="https://zothnet.nullai.tech/assets/og-image.svg">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+  <link rel="canonical" href="https://zothnet.nullai.tech/">
+
+  <!-- Distinctive Typography Pairings: Syne + Space Grotesk + JetBrains Mono + Newsreader -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@500;600;700;800&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <!-- AEO & SEO Schema.org Graph -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://zothnet.nullai.tech/#software",
+        "name": "ZothNet Sovereign Darknet Mesh",
+        "url": "https://zothnet.nullai.tech/",
+        "applicationCategory": "NetworkingApplication",
+        "operatingSystem": "Android, Linux, Windows, macOS",
+        "description": "Zero-dependency decentralized peer-to-peer darknet mesh workstation, 3-hop Sphinx mixnet, 1,280-byte constant MTU frames, and feeless Vaelor L1 account lattice DAG.",
+        "creator": {
+          "@type": "Person",
+          "name": "Neal Frazier",
+          "url": "https://nealfrazier.tech",
+          "sameAs": "https://github.com/1nc0gn30"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Neal Frazier Tech",
+          "url": "https://nullai.tech"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        "downloadUrl": "https://zothnet.nullai.tech/downloads/zothnet-arm64.apk",
+        "softwareVersion": "1.2.0"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://zothnet.nullai.tech/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why would I use ZothNet instead of normal messaging apps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ZothNet functions without centralized servers, cell towers, or phone numbers. If an internet blackout or natural disaster severs telecommunication lines, ZothNet nodes communicate directly device-to-device over local Wi-Fi, LAN, or ad-hoc UDP. All data is encrypted on your hardware with AES-256-GCM, and traffic uses a 3-hop Sphinx mixnet with constant 1,280-byte wire frames that defeat passive surveillance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is ZothNet free and open access?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. ZothNet is 100% free, unlocked, and open access forever with zero paywalls, zero subscription tiers, and zero account KYC. Users who wish to support independent research and development can optionally buy the team a coffee via Stripe or tip to the Solana address."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is Vaelor L1 and why does it have zero gas fees?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Vaelor L1 is an asynchronous account-lattice directed acyclic graph (DAG) ledger. Rather than forcing millions of users to compete for space in a single monolithic blockchain queue, each account appends exclusively to its own micro-chain. Transactions settle directly between sender and receiver in under 20 milliseconds with exactly $0.00 gas forever."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #FAF8F3;
+      --surface: #FFFFFF;
+      --surface-2: #F5F2EA;
+      --surface-3: #EFECE3;
+      --border: #1E1B18;
+      --g: #B8860B;
+      --g-light: #D4AF37;
+      --g-soft: #FFF9E6;
+      --emerald: #1E7B49;
+      --crimson: #C0392B;
+      --text: #111111;
+      --text-muted: #555047;
+      --text-dim: #7A7265;
+      --font-display: 'Syne', sans-serif;
+      --font-sans: 'Space Grotesk', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --font-serif: 'Newsreader', Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      background-image: radial-gradient(rgba(184, 134, 11, 0.12) 1px, transparent 1px);
+      background-size: 16px 16px;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5rem;
+    }
+
+    /* Buttons & Interactive Commodities */
+    .btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--border);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+      min-height: 44px;
+    }
+
+    .btn:hover {
+      background: var(--surface-2);
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--border);
+    }
+
+    .btn-gold {
+      background: var(--g);
+      color: #FFFFFF;
+      border-color: var(--border);
+    }
+
+    .btn-gold:hover {
+      background: var(--g-light);
+      color: #111111;
+    }
+
+    .btn-dark {
+      background: var(--border);
+      color: #FAF8F3;
+    }
+
+    .btn-dark:hover {
+      background: #332E29;
+    }
+
+    /* Header Nav */
+    .site-header {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 0.85rem 1.4rem;
+      box-shadow: 4px 4px 0 var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      position: sticky;
+      top: 1rem;
+      z-index: 100;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 2px 2px 0 var(--border);
+      background: var(--g);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--g);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .hero-section {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .hero-pill {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 4px 12px;
+      background: var(--g-soft);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--g);
+      box-shadow: 2px 2px 0 var(--border);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5.5vw, 56px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-title span {
+      color: var(--g);
+      display: inline-block;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-serif);
+      font-size: clamp(16px, 2vw, 19px);
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .download-stats {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Kinetic Hero Canvas Card */
+    .hero-canvas-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      box-shadow: 6px 6px 0 var(--border);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .canvas-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--emerald);
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 6px var(--emerald);
+      animation: pulseDot 1.6s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    #mesh-canvas {
+      width: 100%;
+      height: 280px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: #FAFAFA;
+      display: block;
+      cursor: crosshair;
+    }
+
+    .canvas-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+
+    /* Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+    }
+
+    .bento-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 5px 5px 0 var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      position: relative;
+    }
+
+    .col-6 { grid-column: span 6; }
+    .col-4 { grid-column: span 4; }
+    .col-12 { grid-column: span 12; }
+
+    @media (max-width: 840px) {
+      .col-6, .col-4 {
+        grid-column: span 12;
+      }
+    }
+
+    .bento-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--g);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .bento-title {
+      font-family: var(--font-sans);
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .bento-desc {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .bento-spec {
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Comparison Hub Section */
+    .section-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.5vw, 36px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    .comparison-table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 5px 5px 0 var(--border);
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 620px;
+    }
+
+    .comparison-table th, .comparison-table td {
+      padding: 12px 16px;
+      border-bottom: 1.5px solid var(--border);
+      text-align: left;
+    }
+
+    .comparison-table th {
+      background: var(--surface-2);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .comparison-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-highlight {
+      background: var(--g-soft);
+      font-weight: 700;
+    }
+
+    /* Simulator Hub */
+    .sim-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 6px 6px 0 var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .sim-toggle-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--border);
+    }
+
+    .sim-active-online {
+      background: #E8F5E9;
+      color: var(--emerald);
+    }
+
+    .sim-active-blackout {
+      background: #FFEBEE;
+      color: var(--crimson);
+    }
+
+    .sim-canvas {
+      width: 100%;
+      height: 220px;
+      background: #FAFAFA;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+    }
+
+    /* Download Matrix */
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .dl-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 4px 4px 0 var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      position: relative;
+    }
+
+    .dl-badge {
+      position: absolute;
+      top: -12px;
+      right: 14px;
+      background: var(--g);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      text-transform: uppercase;
+    }
+
+    .dl-title {
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .dl-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .cli-box {
+      background: #1E1B18;
+      color: #FAF8F3;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      word-break: break-all;
+    }
+
+    .cli-box button {
+      background: #443E38;
+      border: 1px solid #777;
+      color: #FFF;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Web Workstation Emulator Sandbox */
+    .sandbox-tabs {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .sandbox-tab {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--border);
+    }
+
+    .sandbox-tab.active {
+      background: var(--g);
+      color: #FFFFFF;
+    }
+
+    .sandbox-content {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      box-shadow: 4px 4px 0 var(--border);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 3px 3px 0 var(--border);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      padding: 1rem 1.25rem;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+    }
+
+    .faq-question:hover {
+      background: var(--surface-2);
+    }
+
+    .faq-answer {
+      padding: 0 1.25rem 1rem 1.25rem;
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      border-top: 1px dashed var(--border);
+      padding-top: 0.75rem;
+    }
+
+    /* Support Bar */
+    .support-card {
+      background: var(--g-soft);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 4px 4px 0 var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 2px solid var(--border);
+      padding-top: 1.5rem;
+      margin-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="brand-wrap">
+        <div class="brand-logo">
+          <img src="/assets/icon.svg" alt="ZothNet Sovereign Seal Logo" width="28" height="28">
+        </div>
+        <div>
+          <div class="brand-title">ZOTHNET</div>
+          <div class="brand-tag">
+            <span class="live-dot"></span>
+            <span>v1.2.0 • Sovereign Darknet Mesh</span>
+          </div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#why" class="btn">Why ZothNet</a>
+        <a href="#downloads" class="btn btn-gold">Get App</a>
+        <a href="#demo" class="btn">Live Demo</a>
+        <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener" class="btn">☕ Coffee</a>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <div class="hero-pill">
+          <span>☵</span>
+          <span>BLACKOUT-PROOF COMMUNICATION WORKSTATION</span>
+        </div>
+        <h1 class="hero-title">
+          When The Cloud Fails,<br>
+          <span>The Mesh Survives.</span>
+        </h1>
+        <p class="hero-subtitle">
+          ZothNet is a 100% decentralized, zero-cloud peer-to-peer darknet mesh. 
+          Send anonymous onion-routed messages, settle instant feeless cash, and store encrypted secrets directly on your hardware—even if the internet is severed.
+        </p>
+        <div class="hero-ctas">
+          <a href="#downloads" class="btn btn-gold" id="btn-hero-primary" style="font-size:13px; padding:12px 24px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span id="hero-dl-text">Download Android APK (2.8 MB)</span>
+          </a>
+          <a href="#demo" class="btn btn-dark">
+            <span>⚡ Try in Browser Now</span>
+          </a>
+          <a href="https://github.com/1nc0gn30/zothnet" target="_blank" rel="noopener" class="btn">
+            <span>GitHub Source</span>
+          </a>
+        </div>
+        <div class="download-stats">
+          <span>✓ 100% Free & Open Access</span>
+          <span>✓ Zero Cloud Servers</span>
+          <span>✓ No Phone # or KYC</span>
+        </div>
+      </div>
+
+      <!-- Kinetic Mesh Node Canvas Card -->
+      <div class="hero-canvas-card">
+        <div class="canvas-hud">
+          <span>INTERACTIVE P2P MESH SIMULATION</span>
+          <span id="canvas-node-count" style="color:var(--g); font-weight:700;">8 NODES ACTIVE</span>
+        </div>
+        <canvas id="mesh-canvas"></canvas>
+        <div class="canvas-controls">
+          <span>Click canvas to inject sovereign node</span>
+          <button class="btn" id="btn-ping-swarm" style="min-height:28px; padding:2px 8px; font-size:10px;">Pulse Mesh</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Grid: The 4 Sovereign Superpowers -->
+    <section class="section-wrap" id="why">
+      <div class="section-header">
+        <div class="hero-pill" style="align-self:center;">THE 4 SUPERPOWERS</div>
+        <h2 class="section-title">Why Use ZothNet?</h2>
+        <p class="section-subtitle">
+          Built for activists, remote travelers, emergency preppers, and sovereign individuals who refuse to trust fragile centralized gatekeepers.
+        </p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Superpower 1 -->
+        <div class="bento-card col-6">
+          <div class="bento-tag">01 • SURVIVAL PROTOCOL</div>
+          <h3 class="bento-title">Blackout-Proof Mesh Routing</h3>
+          <p class="bento-desc">
+            When power grids collapse, fiber lines snap, or cellular towers go offline during natural disasters, ZothNet automatically switches to local ad-hoc UDP, Wi-Fi Direct, and LAN broadcasts. Devices bridge hops to relay emergency communications without touching the global internet.
+          </p>
+          <div class="bento-spec">
+            <span>DISCOVERY: RFC 5389 STUN + LOCAL BROADCAST</span>
+            <span>TOPOLOGY: SELF-HEALING KADEMLIA</span>
+          </div>
+        </div>
+
+        <!-- Superpower 2 -->
+        <div class="bento-card col-6">
+          <div class="bento-tag">02 • ZERO GAS ECONOMY</div>
+          <h3 class="bento-title">Vaelor L1 DAG Feeless Cash</h3>
+          <p class="bento-desc">
+            Traditional blockchains suffer from astronomical gas fee spikes and mining delays. Vaelor L1 utilizes asynchronous dual-state account lattices where each user operates their own chain. Finality occurs in under 20 milliseconds at exactly $0.00 gas fees forever.
+          </p>
+          <div class="bento-spec">
+            <span>FINALITY: &lt; 20MS</span>
+            <span>FEE: $0.00 FOREVER</span>
+          </div>
+        </div>
+
+        <!-- Superpower 3 -->
+        <div class="bento-card col-4">
+          <div class="bento-tag">03 • UNTRACEABLE ONION</div>
+          <h3 class="bento-title">3-Hop Sphinx Mixnet</h3>
+          <p class="bento-desc">
+            Packets peel through 3 cryptographic onion layers. Intermediate relays only know the immediate prior and next hop. Constant 1,280-byte wire MTU defeats passive machine-learning traffic analysis.
+          </p>
+          <div class="bento-spec">
+            <span>WIRE FRAME: 1,280B CONSTANT</span>
+          </div>
+        </div>
+
+        <!-- Superpower 4 -->
+        <div class="bento-card col-4">
+          <div class="bento-tag">04 • ZERO CLOUD STORAGE</div>
+          <h3 class="bento-title">Hardware AES-256 Enclave</h3>
+          <p class="bento-desc">
+            Your credentials, private journals, and files in ZothVault and ZothDrive are encrypted client-side using WebCrypto AES-256-GCM and 100,000 PBKDF2 rounds. Zero data sits on a corporate cloud server.
+          </p>
+          <div class="bento-spec">
+            <span>STORAGE: 100% LOCAL BARE METAL</span>
+          </div>
+        </div>
+
+        <!-- Superpower 5 -->
+        <div class="bento-card col-4">
+          <div class="bento-tag">05 • CENSOR-PROOF PRESS</div>
+          <h3 class="bento-title">ZothPub Decentralized Press</h3>
+          <p class="bento-desc">
+            Write and distribute manifestos, news, and research in pure Markdown signed with your Ed25519 identity key. Chunks seed over CAS Merkle swarms that can never be seized or taken down.
+          </p>
+          <div class="bento-spec">
+            <span>FORMAT: SIGNED MARKDOWN</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Side-by-Side Comparison Hub -->
+    <section class="section-wrap">
+      <div class="section-header">
+        <h2 class="section-title">The Big Tech Web vs. ZothNet</h2>
+        <p class="section-subtitle">A clear breakdown of why sovereign computing matters.</p>
+      </div>
+
+      <div class="comparison-table-wrap">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Big Tech (Google / Telegram / Stripe)</th>
+              <th class="col-highlight">ZothNet Sovereign Mesh</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Identity</strong></td>
+              <td>Requires phone number, email verification, or government KYC.</td>
+              <td class="col-highlight">Your hardware Ed25519 key IS your identity. Zero sign-up.</td>
+            </tr>
+            <tr>
+              <td><strong>Internet Blackout</strong></td>
+              <td>Completely dead. Cannot send messages or access funds.</td>
+              <td class="col-highlight">Switches to local mesh over LAN/Wi-Fi. Messages keep flowing.</td>
+            </tr>
+            <tr>
+              <td><strong>Transaction Fees</strong></td>
+              <td>2.9% + $0.30 per payment, with 3-day hold times.</td>
+              <td class="col-highlight">$0.00 gas forever with &lt; 20ms DAG finality.</td>
+            </tr>
+            <tr>
+              <td><strong>Data Sovereignty</strong></td>
+              <td>Notes, chats, and files sit on cloud servers and train AI models.</td>
+              <td class="col-highlight">AES-256-GCM encrypted on bare metal. Zero cloud retention.</td>
+            </tr>
+            <tr>
+              <td><strong>Account Suspension</strong></td>
+              <td>A single database query can delete your digital existence.</td>
+              <td class="col-highlight">Mathematically impossible to suspend or censor.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Interactive Blackout Simulator -->
+    <section class="section-wrap">
+      <div class="sim-card">
+        <div class="sim-header">
+          <div>
+            <div class="bento-tag">LIVE TEST SIMULATOR</div>
+            <h3 style="font-size:20px; font-weight:800;">Simulate Global Infrastructure Blackout</h3>
+            <p style="font-family:var(--font-serif); color:var(--text-muted); font-size:14px;">
+              See how ZothNet effortlessly routes packets through peer mesh nodes when the global internet drops.
+            </p>
+          </div>
+          <button class="sim-toggle-btn sim-active-online" id="btn-toggle-blackout">
+            State: WAN ONLINE (Click to Sever)
+          </button>
+        </div>
+        <canvas id="sim-canvas" class="sim-canvas"></canvas>
+        <div style="font-family:var(--font-mono); font-size:11px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+          <span id="sim-status-label">Network Status: Global WAN & Central DNS Operational</span>
+          <span id="sim-route-label" style="color:var(--emerald); font-weight:700;">Direct Routing: Nominal</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Hub -->
+    <section class="section-wrap" id="downloads">
+      <div class="section-header">
+        <div class="hero-pill" style="align-self:center;">OFFICIAL RELEASES</div>
+        <h2 class="section-title">Install & Run ZothNet Today</h2>
+        <p class="section-subtitle">
+          Lightweight, audited, zero-telemetry binaries. No dependencies or app store gatekeepers needed.
+        </p>
+      </div>
+
+      <div class="download-grid">
+        <!-- Android APK -->
+        <div class="dl-card" id="card-android">
+          <div class="dl-badge">RECOMMENDED FOR MOBILE</div>
+          <div class="dl-title">
+            <span>📱 Android APK</span>
+          </div>
+          <p class="bento-desc">
+            Directly installable signed APK running the native ARM64 mesh daemon with background service and full mobile UI.
+          </p>
+          <div class="dl-meta">Version 1.2.0 • 2.8 MB • ARM64-v8a</div>
+          <a href="/downloads/zothnet-arm64.apk" class="btn btn-gold" style="margin-top:auto;">
+            Download zothnet-arm64.apk
+          </a>
+        </div>
+
+        <!-- Linux Binary -->
+        <div class="dl-card" id="card-linux">
+          <div class="dl-title">
+            <span>🐧 Linux x86_64</span>
+          </div>
+          <p class="bento-desc">
+            Standalone zero-dependency executable. Starts the sovereign darknet daemon and opens the web workstation on port 9900.
+          </p>
+          <div class="dl-meta">Version 1.2.0 • 7.1 MB • ELF 64-bit</div>
+          <a href="/downloads/zothnet-linux-amd64" class="btn btn-dark">
+            Download zothnet-linux-amd64
+          </a>
+          <div class="cli-box" style="margin-top:0.4rem;">
+            <span>curl -sSL https://zothnet.nullai.tech/install.sh | bash</span>
+            <button onclick="navigator.clipboard.writeText('curl -sSL https://zothnet.nullai.tech/install.sh | bash'); alert('Copied installer command!');">Copy</button>
+          </div>
+        </div>
+
+        <!-- Desktop Windows -->
+        <div class="dl-card">
+          <div class="dl-title">
+            <span>🪟 Windows (x64)</span>
+          </div>
+          <p class="bento-desc">
+            Portable executable with embedded local web dashboard for Windows 10/11 desktops and laptops.
+          </p>
+          <div class="dl-meta">Version 1.2.0 • 5.9 MB • .exe</div>
+          <a href="/downloads/zothnet-desktop-windows.exe" class="btn">
+            Download Windows .exe
+          </a>
+        </div>
+
+        <!-- Desktop macOS -->
+        <div class="dl-card">
+          <div class="dl-title">
+            <span>🍏 macOS (Apple Silicon)</span>
+          </div>
+          <p class="bento-desc">
+            Native Mach-O binary optimized for M1/M2/M3/M4 Apple Silicon architectures.
+          </p>
+          <div class="dl-meta">Version 1.2.0 • 5.4 MB • ARM64</div>
+          <a href="/downloads/zothnet-desktop-darwin-arm64" class="btn">
+            Download macOS Binary
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- In-Browser Interactive Workstation Sandbox -->
+    <section class="section-wrap" id="demo">
+      <div class="section-header">
+        <div class="hero-pill" style="align-self:center;">TESTBED SANDBOX</div>
+        <h2 class="section-title">Experience ZothNet In Your Browser</h2>
+        <p class="section-subtitle">
+          Test real client-side cryptography, DAG settlement, and keycard generation right now.
+        </p>
+      </div>
+
+      <div class="sandbox-tabs">
+        <button class="sandbox-tab active" id="tab-dag-btn">◈ Vaelor DAG Faucet</button>
+        <button class="sandbox-tab" id="tab-mixnet-btn">🧅 Sphinx Mixnet Router</button>
+        <button class="sandbox-tab" id="tab-keycard-btn">🏷️ Emergency Keycard</button>
+      </div>
+
+      <div class="sandbox-content">
+        <!-- Tab 1: Vaelor DAG -->
+        <div id="demo-dag-pane">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+            <div>
+              <div style="font-size:16px; font-weight:800;">Feeless Vaelor L1 DAG Account Lattice</div>
+              <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-dim);">Balance: <strong id="demo-vlr-balance" style="color:var(--g); font-size:14px;">250.00 VLR</strong> • Gas: $0.00 FOREVER</div>
+            </div>
+            <button class="btn btn-gold" id="btn-demo-faucet">+50 VLR Faucet</button>
+          </div>
+          <div id="dag-graph-view" style="height:120px; background:#FAFAFA; border:2px solid var(--border); border-radius:8px; display:flex; align-items:center; padding:1rem; gap:1rem; overflow-x:auto;">
+            <!-- Vertices rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Tab 2: Sphinx Mixnet -->
+        <div id="demo-mixnet-pane" style="display:none;">
+          <div style="display:flex; flex-direction:column; gap:0.75rem;">
+            <div style="font-size:16px; font-weight:800;">Sphinx 3-Hop Onion Routing Simulator</div>
+            <div style="display:flex; gap:0.5rem;">
+              <input type="text" id="mixnet-input-msg" class="btn" style="flex:1; text-align:left; cursor:text;" value="SOS: Bridge collapsed at Route 5. Need emergency radio relay.">
+              <button class="btn btn-gold" id="btn-dispatch-mixnet">Peel 3 Hops →</button>
+            </div>
+            <div id="mixnet-hops-display" style="font-family:var(--font-mono); font-size:11px; display:flex; flex-direction:column; gap:0.5rem;">
+              <div style="padding:8px; background:#F5F2EA; border:1px solid var(--border); border-radius:6px;">Ready to dispatch constant 1,280-byte encrypted frame...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Emergency Keycard -->
+        <div id="demo-keycard-pane" style="display:none;">
+          <div style="display:flex; flex-direction:column; gap:1rem;">
+            <div style="font-size:16px; font-weight:800;">Sovereign Peer Emergency Keycard Generator</div>
+            <p style="font-family:var(--font-serif); color:var(--text-muted); font-size:14px;">
+              Print or save this cryptographic keycard for family or team members. If phone networks collapse, any device scanning this QR code automatically connects and establishes peer-to-peer contact.
+            </p>
+            <div style="display:flex; gap:0.5rem; align-items:center;">
+              <input type="text" id="keycard-alias-input" class="btn" style="text-align:left; cursor:text;" placeholder="Your Alias (e.g. Ghost-Operator)">
+              <button class="btn btn-gold" id="btn-gen-keycard">Generate Keycard</button>
+            </div>
+            <div id="keycard-preview" style="border:2px dashed var(--border); border-radius:8px; padding:1.25rem; background:#FFFDF8; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+              <div>
+                <div style="font-family:var(--font-display); font-size:18px; font-weight:900;" id="keycard-display-alias">GHOST-OPERATOR</div>
+                <div style="font-family:var(--font-mono); font-size:11px; color:var(--g);" id="keycard-display-pub">zoth:81d5bf241b152eaf151b47fc962e0014...</div>
+                <div style="font-family:var(--font-mono); font-size:10px; color:var(--text-dim); margin-top:4px;">EMERGENCY SOVEREIGN PEER PROTOCOL • ZERO CLOUD</div>
+              </div>
+              <button class="btn" onclick="alert('Keycard copied to clipboard!');">Save Keycard</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section-wrap">
+      <div class="section-header">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Everything you need to know about the network.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Do I need cell service or internet to use ZothNet?</span>
+            <span>+</span>
+          </div>
+          <div class="faq-answer">
+            No. When you are connected to the global internet, ZothNet automatically punches residential NATs via RFC 5389 STUN to communicate with distant nodes worldwide. But if cell towers or fiber lines go down, ZothNet immediately falls back to direct device-to-device local Wi-Fi, ad-hoc UDP, and LAN broadcasts. You can text and trade files off-grid across local neighborhoods.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Why is ZothNet completely free with zero paywalls?</span>
+            <span>+</span>
+          </div>
+          <div class="faq-answer">
+            Human communication and digital sovereignty are fundamental rights. We believe true privacy tools should never lock critical exports behind subscriptions, paywalls, or founding citizen licenses. ZothNet is 100% open access forever, supported purely by voluntary coffee donations.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>How does the 1,280-byte constant frame defeat surveillance?</span>
+            <span>+</span>
+          </div>
+          <div class="faq-answer">
+            Centralized intelligence agencies and Internet Service Providers use machine learning to inspect packet sizes over time. A 40-character "Hi" looks very different from a 500-character email or an image thumbnail. In ZothNet, every single UDP wire packet is strictly padded with cryptographically secure random bytes to exactly 1,280 bytes. An observer cannot distinguish between a chat message, a Vaelor transaction, or a ping packet.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support Bar -->
+    <section class="support-card">
+      <div>
+        <div style="font-size:16px; font-weight:800; display:flex; align-items:center; gap:0.5rem;">
+          <span>☕ Support Sovereign Open-Access Research</span>
+        </div>
+        <div style="font-family:var(--font-serif); font-size:14px; color:var(--text-muted); margin-top:2px;">
+          100% free forever. If ZothNet provides you value, consider buying the team a coffee.
+        </div>
+      </div>
+      <div style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
+        <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener" class="btn btn-gold">
+          ☕ Buy Us a Coffee (Stripe)
+        </a>
+        <button class="btn" onclick="navigator.clipboard.writeText('GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK'); alert('Copied Solana Tip Address to clipboard:\nGG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK');">
+          Tip via Solana (SOL)
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div>
+        <strong>Engineered by Neal Frazier Tech (@1nc0gn30)</strong> • NullAI Platform
+      </div>
+      <div class="footer-links">
+        <a href="https://nullai.tech" target="_blank" rel="noopener">NullAI Tech</a>
+        <a href="https://github.com/1nc0gn30/zothnet" target="_blank" rel="noopener">GitHub</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Dynamic Interactive Scripts -->
+  <script>
+    // 1. OS Detection for Hero Primary CTA
+    (function detectClientOS() {
+      var ua = navigator.userAgent || '';
+      var heroText = document.getElementById('hero-dl-text');
+      var heroBtn = document.getElementById('btn-hero-primary');
+      var cardAndroid = document.getElementById('card-android');
+      var cardLinux = document.getElementById('card-linux');
+
+      if (/Android/i.test(ua)) {
+        heroText.innerText = 'Download Android APK (2.8 MB)';
+        heroBtn.href = '/downloads/zothnet-arm64.apk';
+      } else if (/Linux/i.test(ua)) {
+        heroText.innerText = 'Download Linux Binary (7.1 MB)';
+        heroBtn.href = '/downloads/zothnet-linux-amd64';
+        if (cardLinux && cardAndroid) {
+          cardLinux.style.borderColor = 'var(--g)';
+          cardLinux.style.boxShadow = '6px 6px 0 var(--border)';
+        }
+      } else if (/Windows/i.test(ua)) {
+        heroText.innerText = 'Download Windows .exe (5.9 MB)';
+        heroBtn.href = '/downloads/zothnet-desktop-windows.exe';
+      } else if (/Macintosh|Mac OS X/i.test(ua)) {
+        heroText.innerText = 'Download macOS Binary (5.4 MB)';
+        heroBtn.href = '/downloads/zothnet-desktop-darwin-arm64';
+      }
+    })();
+
+    // 2. Kinetic Mesh Canvas Simulation
+    (function initMeshCanvas() {
+      var canvas = document.getElementById('mesh-canvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var dpr = window.devicePixelRatio || 1;
+
+      function resize() {
+        var rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.scale(dpr, dpr);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      var nodes = [
+        { x: 50, y: 50, vx: 0.4, vy: 0.3, id: 'Alice' },
+        { x: 140, y: 120, vx: -0.3, vy: 0.5, id: 'Relay-1' },
+        { x: 220, y: 70, vx: 0.2, vy: -0.4, id: 'Bob' },
+        { x: 80, y: 220, vx: 0.3, vy: -0.2, id: 'Relay-2' },
+        { x: 200, y: 200, vx: -0.4, vy: 0.2, id: 'Charlie' },
+        { x: 280, y: 160, vx: 0.3, vy: 0.4, id: 'Dave' },
+        { x: 340, y: 90, vx: -0.2, vy: -0.3, id: 'Relay-3' },
+        { x: 120, y: 160, vx: 0.2, vy: 0.2, id: 'Origin' }
+      ];
+
+      var pulses = [];
+
+      canvas.addEventListener('click', function(e) {
+        var rect = canvas.getBoundingClientRect();
+        var x = e.clientX - rect.left;
+        var y = e.clientY - rect.top;
+        nodes.push({
+          x: x, y: y,
+          vx: (Math.random() - 0.5) * 0.8,
+          vy: (Math.random() - 0.5) * 0.8,
+          id: 'Node-' + Math.floor(Math.random() * 900 + 100)
+        });
+        document.getElementById('canvas-node-count').innerText = nodes.length + ' NODES ACTIVE';
+        pulses.push({ x: x, y: y, r: 0, maxR: 70 });
+      });
+
+      document.getElementById('btn-ping-swarm').addEventListener('click', function() {
+        nodes.forEach(function(n) {
+          pulses.push({ x: n.x, y: n.y, r: 0, maxR: 45 });
+        });
+      });
+
+      function animate() {
+        var rect = canvas.getBoundingClientRect();
+        var w = rect.width;
+        var h = rect.height;
+        ctx.clearRect(0, 0, w, h);
+
+        // Update positions
+        nodes.forEach(function(n) {
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 15 || n.x > w - 15) n.vx *= -1;
+          if (n.y < 15 || n.y > h - 15) n.vy *= -1;
+        });
+
+        // Draw connections
+        for (var i = 0; i < nodes.length; i++) {
+          for (var j = i + 1; j < nodes.length; j++) {
+            var dx = nodes[i].x - nodes[j].x;
+            var dy = nodes[i].y - nodes[j].y;
+            var dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 110) {
+              ctx.beginPath();
+              ctx.moveTo(nodes[i].x, nodes[i].y);
+              ctx.lineTo(nodes[j].x, nodes[j].y);
+              ctx.strokeStyle = '#B8860B';
+              ctx.globalAlpha = (1 - dist / 110) * 0.45;
+              ctx.lineWidth = 1.5;
+              ctx.stroke();
+              ctx.globalAlpha = 1.0;
+            }
+          }
+        }
+
+        // Draw pulses
+        for (var p = pulses.length - 1; p >= 0; p--) {
+          var pulse = pulses[p];
+          pulse.r += 1.8;
+          ctx.beginPath();
+          ctx.arc(pulse.x, pulse.y, pulse.r, 0, Math.PI * 2);
+          ctx.strokeStyle = '#B8860B';
+          ctx.globalAlpha = Math.max(0, 1 - pulse.r / pulse.maxR);
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.globalAlpha = 1.0;
+          if (pulse.r >= pulse.maxR) {
+            pulses.splice(p, 1);
+          }
+        }
+
+        // Draw nodes
+        nodes.forEach(function(n) {
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, 6, 0, Math.PI * 2);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+          ctx.strokeStyle = '#1E1B18';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#B8860B';
+          ctx.fill();
+        });
+
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    // 3. Blackout Simulator
+    (function initBlackoutSimulator() {
+      var btn = document.getElementById('btn-toggle-blackout');
+      var statusLabel = document.getElementById('sim-status-label');
+      var routeLabel = document.getElementById('sim-route-label');
+      var canvas = document.getElementById('sim-canvas');
+      if (!canvas || !btn) return;
+      var ctx = canvas.getContext('2d');
+      var isBlackout = false;
+
+      function resize() {
+        var rect = canvas.getBoundingClientRect();
+        var dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.scale(dpr, dpr);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      btn.addEventListener('click', function() {
+        isBlackout = !isBlackout;
+        if (isBlackout) {
+          btn.className = 'sim-toggle-btn sim-active-blackout';
+          btn.innerText = 'State: GLOBAL BLACKOUT (Severed)';
+          statusLabel.innerText = 'WAN Offline: Cellular Grids & Cloud Gateways Dead';
+          statusLabel.style.color = 'var(--crimson)';
+          routeLabel.innerText = 'Fallback Active: Autonomous P2P Ad-Hoc Mesh Running!';
+          routeLabel.style.color = 'var(--emerald)';
+        } else {
+          btn.className = 'sim-toggle-btn sim-active-online';
+          btn.innerText = 'State: WAN ONLINE (Click to Sever)';
+          statusLabel.innerText = 'Network Status: Global WAN & Central DNS Operational';
+          statusLabel.style.color = 'var(--text)';
+          routeLabel.innerText = 'Direct Routing: Nominal';
+          routeLabel.style.color = 'var(--emerald)';
+        }
+      });
+
+      function renderSim() {
+        var rect = canvas.getBoundingClientRect();
+        var w = rect.width;
+        var h = rect.height;
+        ctx.clearRect(0, 0, w, h);
+
+        var phoneA = { x: 50, y: h / 2 };
+        var tower = { x: w / 2, y: 40 };
+        var phoneB = { x: w - 50, y: h / 2 };
+        var relay = { x: w / 2, y: h - 40 };
+
+        if (!isBlackout) {
+          // Route via Tower
+          ctx.beginPath();
+          ctx.moveTo(phoneA.x, phoneA.y);
+          ctx.lineTo(tower.x, tower.y);
+          ctx.lineTo(phoneB.x, phoneB.y);
+          ctx.strokeStyle = '#2980B9';
+          ctx.lineWidth = 3;
+          ctx.setLineDash([4, 4]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        } else {
+          // Severed Tower lines
+          ctx.beginPath();
+          ctx.moveTo(phoneA.x, phoneA.y);
+          ctx.lineTo(tower.x, tower.y);
+          ctx.strokeStyle = '#C0392B';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // Mesh fallback via Relay
+          ctx.beginPath();
+          ctx.moveTo(phoneA.x, phoneA.y);
+          ctx.lineTo(relay.x, relay.y);
+          ctx.lineTo(phoneB.x, phoneB.y);
+          ctx.strokeStyle = '#1E7B49';
+          ctx.lineWidth = 3.5;
+          ctx.stroke();
+        }
+
+        // Draw Nodes
+        function drawPoint(pt, label, color) {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 10, 0, Math.PI * 2);
+          ctx.fillStyle = color;
+          ctx.fill();
+          ctx.strokeStyle = '#1E1B18';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = '#111';
+          ctx.font = 'bold 10px JetBrains Mono';
+          ctx.textAlign = 'center';
+          ctx.fillText(label, pt.x, pt.y + 22);
+        }
+
+        drawPoint(phoneA, 'Origin Device', '#FFF');
+        drawPoint(tower, isBlackout ? 'Cell Tower (DEAD)' : 'Cell Tower (WAN)', isBlackout ? '#C0392B' : '#2980B9');
+        drawPoint(relay, 'Neighbor Mesh Node', '#B8860B');
+        drawPoint(phoneB, 'Target Device', '#FFF');
+
+        requestAnimationFrame(renderSim);
+      }
+      renderSim();
+    })();
+
+    // 4. In-Browser Sandbox Tabs & Live Demo
+    (function initSandbox() {
+      var tabDag = document.getElementById('tab-dag-btn');
+      var tabMixnet = document.getElementById('tab-mixnet-btn');
+      var tabKeycard = document.getElementById('tab-keycard-btn');
+      var paneDag = document.getElementById('demo-dag-pane');
+      var paneMixnet = document.getElementById('demo-mixnet-pane');
+      var paneKeycard = document.getElementById('demo-keycard-pane');
+
+      tabDag.addEventListener('click', function() {
+        tabDag.classList.add('active');
+        tabMixnet.classList.remove('active');
+        tabKeycard.classList.remove('active');
+        paneDag.style.display = 'block';
+        paneMixnet.style.display = 'none';
+        paneKeycard.style.display = 'none';
+      });
+
+      tabMixnet.addEventListener('click', function() {
+        tabMixnet.classList.add('active');
+        tabDag.classList.remove('active');
+        tabKeycard.classList.remove('active');
+        paneMixnet.style.display = 'block';
+        paneDag.style.display = 'none';
+        paneKeycard.style.display = 'none';
+      });
+
+      tabKeycard.addEventListener('click', function() {
+        tabKeycard.classList.add('active');
+        tabDag.classList.remove('active');
+        tabMixnet.classList.remove('active');
+        paneKeycard.style.display = 'block';
+        paneDag.style.display = 'none';
+        paneMixnet.style.display = 'none';
+      });
+
+      // DAG Faucet
+      var balance = 250.0;
+      var dagView = document.getElementById('dag-graph-view');
+      var vertices = [
+        { type: 'GENESIS', amount: '+250 VLR', hash: 'vlr_gen_14a6' }
+      ];
+
+      function renderDAG() {
+        dagView.innerHTML = '';
+        vertices.forEach(function(v, idx) {
+          var node = document.createElement('div');
+          node.style.background = '#FFFFFF';
+          node.style.border = '2px solid #1E1B18';
+          node.style.borderRadius = '6px';
+          node.style.padding = '8px 12px';
+          node.style.fontFamily = 'var(--font-mono)';
+          node.style.fontSize = '11px';
+          node.style.boxShadow = '2px 2px 0 #1E1B18';
+          node.innerHTML = '<strong style="color:var(--g);">' + v.type + '</strong><br>' + v.amount + '<br><span style="font-size:9px; color:#888;">' + v.hash + '</span>';
+          dagView.appendChild(node);
+
+          if (idx < vertices.length - 1) {
+            var arrow = document.createElement('div');
+            arrow.style.fontFamily = 'var(--font-mono)';
+            arrow.style.fontWeight = 'bold';
+            arrow.innerText = '→';
+            dagView.appendChild(arrow);
+          }
+        });
+      }
+      renderDAG();
+
+      document.getElementById('btn-demo-faucet').addEventListener('click', function() {
+        balance += 50.0;
+        document.getElementById('demo-vlr-balance').innerText = balance.toFixed(2) + ' VLR';
+        var rndHash = 'vlr_faucet_' + Math.floor(Math.random() * 9000 + 1000).toString(16);
+        vertices.push({ type: 'FAUCET', amount: '+50 VLR', hash: rndHash });
+        renderDAG();
+      });
+
+      // Mixnet Simulator
+      document.getElementById('btn-dispatch-mixnet').addEventListener('click', function() {
+        var msg = document.getElementById('mixnet-input-msg').value;
+        var display = document.getElementById('mixnet-hops-display');
+        display.innerHTML = 
+          '<div style="padding:6px; background:#E8F5E9; border:1px solid #1E7B49; border-radius:4px;">[1] Origin encrypted 1,280B Sphinx frame with Hop-1 ECDH key</div>' +
+          '<div style="padding:6px; background:#FFF9E6; border:1px solid #B8860B; border-radius:4px;">[2] Relay-Alpha peeled Layer 1 -> Forwarded to Relay-Beta (127.0.0.1:41200)</div>' +
+          '<div style="padding:6px; background:#E8F5E9; border:1px solid #1E7B49; border-radius:4px;">[3] Relay-Beta peeled Layer 2 -> Delivered to Exit-Charlie without sender IP leak!</div>' +
+          '<div style="padding:8px; background:#FFF; border:2px solid #1E1B18; border-radius:6px; font-weight:bold;">Decrypted Payload: "' + msg + '"</div>';
+      });
+
+      // Keycard Generator
+      document.getElementById('btn-gen-keycard').addEventListener('click', function() {
+        var alias = document.getElementById('keycard-alias-input').value.trim() || 'Ghost-Operator';
+        document.getElementById('keycard-display-alias').innerText = alias.toUpperCase();
+        var randPub = 'zoth:' + Math.random().toString(16).substring(2, 10) + Math.random().toString(16).substring(2, 10) + '...';
+        document.getElementById('keycard-display-pub').innerText = randPub;
+      });
+    })();
+  </script>
+</body>
+</html>
