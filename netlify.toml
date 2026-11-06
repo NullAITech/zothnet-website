@@ -50,6 +50,12 @@
     Access-Control-Allow-Origin = "*"
 
 [[headers]]
+  for = "/install.ps1"
+  [headers.values]
+    Content-Type = "text/plain; charset=UTF-8"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
   for = "/downloads/*"
   [headers.values]
     Access-Control-Allow-Origin = "*"

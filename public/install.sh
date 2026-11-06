@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# ⚡ ZothNet Sovereign Darknet Mesh Universal Linux Installer
+# ⚡ ZothNet Sovereign Darknet Mesh Universal Installer (Linux & macOS)
 # Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform
 # ==============================================================================
 set -e
@@ -22,30 +22,42 @@ cat << 'EOF'
  ☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵
 EOF
 echo -e "${RESET}"
-echo -e "${BOLD}Installing ZothNet Sovereign Darknet Mesh Daemon & Browser...${RESET}"
+echo -e "${BOLD}Installing ZothNet Sovereign Darknet Mesh Daemon & Browser (v1.2.2)...${RESET}"
 
-# 1. Detect Architecture
-ARCH="$(uname -m)"
+# 1. Detect OS and Architecture
 OS="$(uname -s)"
+ARCH="$(uname -m)"
+BIN_NAME=""
 
-if [ "$OS" != "Linux" ]; then
-  echo -e "${RED}[!] This automated installer is for Linux systems. Please download manually from https://zothnet.nullai.tech${RESET}"
+if [ "$OS" = "Linux" ]; then
+  if [ "$ARCH" = "x86_64" ] || [ "$ARCH" = "amd64" ]; then
+    BIN_NAME="zothnet-linux-amd64"
+  elif [ "$ARCH" = "aarch64" ] || [ "$ARCH" = "arm64" ]; then
+    BIN_NAME="zothnet-linux-arm64"
+  else
+    echo -e "${RED}[!] Unsupported Linux architecture: ${ARCH}. Please build from source.${RESET}"
+    exit 1
+  fi
+elif [ "$OS" = "Darwin" ]; then
+  if [ "$ARCH" = "arm64" ]; then
+    BIN_NAME="zothnet-darwin-arm64"
+  else
+    BIN_NAME="zothnet-darwin-amd64"
+  fi
+else
+  echo -e "${RED}[!] Unsupported operating system: ${OS}.${RESET}"
+  echo -e "For Windows, run: ${GOLD}iwr -useb https://zothnet.nullai.tech/install.ps1 | iex${RESET}"
   exit 1
 fi
 
-BIN_URL="https://zothnet.nullai.tech/downloads/zothnet-linux-amd64"
-
-if [ "$ARCH" != "x86_64" ]; then
-  echo -e "${GOLD}[*] Non-x86_64 architecture detected (${ARCH}). Attempting universal download...${RESET}"
-fi
+BIN_URL="https://zothnet.nullai.tech/downloads/${BIN_NAME}"
+echo -e "[*] Detected platform: ${GOLD}${OS} (${ARCH})${RESET} -> Downloading ${BIN_NAME}..."
 
 # 2. Target installation directory
 TARGET_DIR="${HOME}/.local/bin"
 mkdir -p "$TARGET_DIR"
-
 TARGET_BIN="${TARGET_DIR}/zothnet"
 
-echo -e "[*] Downloading sovereign binary to ${TARGET_BIN}..."
 if command -v curl >/dev/null 2>&1; then
   curl -fsSL "$BIN_URL" -o "$TARGET_BIN"
 elif command -v wget >/dev/null 2>&1; then
@@ -57,11 +69,12 @@ fi
 
 chmod +x "$TARGET_BIN"
 
-# 3. Create Desktop Launcher Entry
-DESKTOP_DIR="${HOME}/.local/share/applications"
-mkdir -p "$DESKTOP_DIR"
+# 3. Create Desktop Launcher Entry (Linux only)
+if [ "$OS" = "Linux" ]; then
+  DESKTOP_DIR="${HOME}/.local/share/applications"
+  mkdir -p "$DESKTOP_DIR"
 
-cat << EOF > "${DESKTOP_DIR}/zothnet.desktop"
+  cat << EOF > "${DESKTOP_DIR}/zothnet.desktop"
 [Desktop Entry]
 Name=ZothNet Sovereign Browser
 Comment=Sovereign Darknet Mesh Workstation & App Engine
@@ -71,12 +84,15 @@ Terminal=true
 Type=Application
 Categories=Network;Security;WebBrowser;
 EOF
-
-chmod +x "${DESKTOP_DIR}/zothnet.desktop"
+  chmod +x "${DESKTOP_DIR}/zothnet.desktop"
+fi
 
 # 4. Completion
 echo -e "\n${GREEN}${BOLD}[✓] ZothNet installed successfully!${RESET}"
 echo -e "Binary location: ${GOLD}${TARGET_BIN}${RESET}"
-echo -e "\nTo launch the sovereign daemon and open your web workstation:"
+echo -e "\nMake sure ${GOLD}${TARGET_DIR}${RESET} is in your PATH."
+echo -e "To launch the sovereign daemon and open your web workstation:"
 echo -e "    ${GOLD}zothnet run${RESET}"
+echo -e "To launch the live terminal telemetry monitor:"
+echo -e "    ${GOLD}zothnet monitor${RESET}"
 echo -e "\nOr open in your browser directly: ${GOLD}http://127.0.0.1:9900${RESET}\n"
