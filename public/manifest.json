@@ -1,0 +1,35 @@
+{
+  "name": "ZothNet Sovereign Mesh",
+  "short_name": "ZothNet",
+  "description": "Zero-Config Decentralized P2P Mesh Darknet with Sphinx Onion Routing, Content-Addressed Swarms, and Vaelor L1 DAG Lattice",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0B0F19",
+  "theme_color": "#B8860B",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "categories": [
+    "utilities",
+    "developer tools",
+    "networking"
+  ]
+}
