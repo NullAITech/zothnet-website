@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZML • Zoth Markup Language // Declarative Sovereign P2P App Language</title>
+  <meta name="description" content="ZML is the declarative micro-language for building sovereign, air-gapped web applications on ZothNet. Build zero-cloud stores, mesh forums, and amnesic vaults in 10 lines of code.">
+  <meta name="keywords" content="ZML, Zoth Markup Language, ZothNet, sovereign apps, p2p web, decentralized applications, zero cloud, vaelor l1, ambient authentication, sphinx mixnet">
+  <meta name="author" content="Neal Frazier (Neal Frazier Tech)">
+  <link rel="canonical" href="https://zothnet.nullai.tech/zml/">
+
+  <!-- OpenGraph Meta Tags -->
+  <meta property="og:title" content="ZML • Zoth Markup Language // Declarative Sovereign P2P Apps">
+  <meta property="og:description" content="Build zero-cloud web applications on ZothNet with 10 lines of declarative code. Ambient device passports, feeless Vaelor L1 DAG payments, and GossipSub feeds.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zothnet.nullai.tech/zml/">
+  <meta property="og:image" content="https://zothnet.nullai.tech/zml/assets/og-image.svg">
+  <meta property="og:site_name" content="Neal Frazier Tech • NullAI Platform">
+
+  <!-- Twitter Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@1nc0gn30">
+  <meta name="twitter:creator" content="@1nc0gn30">
+  <meta name="twitter:title" content="ZML • Zoth Markup Language // Declarative Sovereign P2P Apps">
+  <meta name="twitter:description" content="Build zero-cloud web applications on ZothNet with 10 lines of declarative code. Interactive in-browser playground and full language specification.">
+  <meta name="twitter:image" content="https://zothnet.nullai.tech/zml/assets/og-image.svg">
+
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #FAF8F3;
+      --surface: #FFFFFF;
+      --surface-subtle: #F3EFE6;
+      --border: #1E1B18;
+      --border-subtle: #DCD5C5;
+      --text: #111111;
+      --text-muted: #555047;
+      --text-dim: #7E776A;
+      --g: #B8860B;
+      --g-light: #D4AF37;
+      --g-soft: rgba(184, 134, 11, 0.12);
+      --green: #0E8345;
+      --green-soft: rgba(14, 131, 69, 0.12);
+      --code-bg: #141210;
+      --code-text: #FAF8F3;
+      --font-sans: 'Space Grotesk', system-ui, sans-serif;
+      --font-display: 'Syne', var(--font-sans);
+      --font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+      --shadow-sm: 2px 2px 0px #1E1B18;
+      --shadow-md: 4px 4px 0px #1E1B18;
+      --shadow-lg: 6px 6px 0px #1E1B18;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(184, 134, 11, 0.14) 1px, transparent 1px);
+      background-size: 16px 16px;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--g); text-decoration: none; font-weight: 700; transition: color 0.15s; }
+    a:hover { color: #8B6508; text-decoration: underline; }
+
+    /* Top Sovereign Header */
+    .top-bar {
+      border-bottom: 2px solid var(--border);
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .top-bar-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      background: var(--g-soft);
+      color: var(--g);
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+      padding: 0.15rem 0.45rem;
+      margin-left: 0.25rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .nav-link:hover { color: var(--g); text-decoration: none; }
+    .btn-coffee-nav {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 0.4rem 0.8rem;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+    .btn-coffee-nav:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px var(--border);
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 2.5rem 1rem 3rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #FFF8E7;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 0.3rem 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--g);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.25rem;
+    }
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+      color: var(--text);
+    }
+    .hero-h1 span {
+      color: var(--g);
+      position: relative;
+    }
+    .hero-lead {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 2rem;
+      max-width: 780px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-cta-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .btn-primary {
+      background: var(--g);
+      color: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      padding: 0.75rem 1.5rem;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 800;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+    .btn-primary:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-lg);
+      text-decoration: none;
+      color: #FFFFFF;
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      padding: 0.75rem 1.5rem;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 800;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+    .btn-secondary:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-lg);
+      text-decoration: none;
+      color: var(--text);
+    }
+    .pill-features {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .feature-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+      padding: 0.25rem 0.6rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Bento Grid Layouts */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+    .bento-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+    }
+    .col-12 { grid-column: span 12; }
+    .col-8 { grid-column: span 8; }
+    .col-6 { grid-column: span 6; }
+    .col-4 { grid-column: span 4; }
+
+    @media (max-width: 992px) {
+      .col-8, .col-6, .col-4 { grid-column: span 12; }
+    }
+
+    /* Studio & Playground Container */
+    .studio-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      margin-bottom: 3.5rem;
+    }
+    .studio-header {
+      background: #F4EFE6;
+      border-bottom: 2px solid var(--border);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .studio-header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .studio-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .template-selector {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .tpl-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+      padding: 0.35rem 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.1s;
+    }
+    .tpl-btn:hover, .tpl-btn.active {
+      background: var(--g);
+      color: #FFFFFF;
+      border-color: var(--border);
+    }
+
+    .studio-panes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 600px;
+    }
+    @media (max-width: 900px) {
+      .studio-panes { grid-template-columns: 1fr; }
+    }
+
+    /* Editor Pane */
+    .editor-pane {
+      border-right: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      background: #181512;
+      color: #FAF8F3;
+    }
+    @media (max-width: 900px) {
+      .editor-pane { border-right: none; border-bottom: 2px solid var(--border); }
+    }
+    .pane-toolbar {
+      background: #24201C;
+      border-bottom: 1.5px solid var(--border);
+      padding: 0.5rem 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--g-light);
+      font-weight: 700;
+    }
+    .toolbar-actions {
+      display: flex;
+      gap: 0.4rem;
+    }
+    .tool-btn {
+      background: #2F2B26;
+      border: 1.5px solid #443F37;
+      border-radius: 4px;
+      padding: 0.25rem 0.55rem;
+      font-size: 10.5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: #FAF8F3;
+      cursor: pointer;
+    }
+    .tool-btn:hover {
+      background: var(--g);
+      color: #FFFFFF;
+      border-color: var(--border);
+    }
+    .editor-wrapper {
+      position: relative;
+      flex: 1;
+      display: flex;
+    }
+    .line-numbers {
+      width: 42px;
+      background: #181512;
+      border-right: 1px solid #2B2621;
+      padding: 0.85rem 0;
+      color: #635C53;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+      text-align: right;
+      user-select: none;
+      padding-right: 8px;
+    }
+    #zml-editor {
+      flex: 1;
+      background: #181512;
+      color: #F5F2EB;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+      padding: 0.85rem;
+      border: none;
+      resize: none;
+      outline: none;
+      white-space: pre;
+      overflow-wrap: normal;
+      overflow-x: auto;
+      tab-size: 2;
+    }
+
+    /* Preview Pane */
+    .preview-pane {
+      background: #FAF8F3;
+      display: flex;
+      flex-direction: column;
+    }
+    .preview-toolbar {
+      background: #ECE7DC;
+      border-bottom: 1.5px solid var(--border);
+      padding: 0.5rem 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .preview-frame-wrap {
+      flex: 1;
+      position: relative;
+      background: #FFFFFF;
+    }
+    #preview-frame {
+      width: 100%;
+      height: 100%;
+      min-height: 540px;
+      border: none;
+      display: block;
+    }
+
+    /* Section Titles */
+    .section-header {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 2.5rem;
+    }
+    .section-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--g);
+      background: var(--g-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+      padding: 0.2rem 0.6rem;
+      margin-bottom: 0.6rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    /* Syntax Reference Table */
+    .ref-table-wrap {
+      overflow-x: auto;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow-md);
+      background: var(--surface);
+      margin-bottom: 2rem;
+    }
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+    .ref-table th {
+      background: #F4EFE6;
+      border-bottom: 2px solid var(--border);
+      padding: 0.85rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .ref-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1.5px solid var(--border-subtle);
+      vertical-align: top;
+    }
+    .ref-table tr:last-child td {
+      border-bottom: none;
+    }
+    .ref-table tr:hover td {
+      background: #FAF8F3;
+    }
+    .ref-token {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      color: var(--g);
+      background: #FFF8E7;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.15rem 0.45rem;
+      display: inline-block;
+    }
+    .ref-args {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+
+    /* Code Blocks */
+    pre.code-block {
+      background: #141210;
+      color: #FAF8F3;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+      padding: 1.25rem;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow-md);
+      overflow-x: auto;
+      position: relative;
+      margin: 1rem 0;
+    }
+    pre.code-block code {
+      font-family: inherit;
+    }
+    .copy-code-btn {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.6rem;
+      background: #2A2520;
+      border: 1px solid #443F37;
+      color: #FAF8F3;
+      border-radius: 4px;
+      padding: 0.2rem 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-code-btn:hover {
+      background: var(--g);
+      color: #FFFFFF;
+    }
+
+    /* Cards Grid */
+    .app-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+    .app-meta-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .app-meta-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-lg);
+    }
+    .app-meta-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.65rem;
+    }
+    .app-meta-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      background: var(--g-soft);
+      color: var(--g);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.15rem 0.4rem;
+    }
+    .app-meta-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+    .app-meta-card p {
+      color: var(--text-muted);
+      font-size: 12.5px;
+      line-height: 1.5;
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+    .app-meta-foot {
+      border-top: 1.5px solid var(--border-subtle);
+      padding-top: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .load-tpl-btn {
+      background: #FAF8F3;
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+      padding: 0.35rem 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+    .load-tpl-btn:hover {
+      background: var(--g);
+      color: #FFFFFF;
+    }
+
+    /* FAQ Bento */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+    .faq-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .faq-card h4 {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+    .faq-card p {
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    /* Coffee Support Bar (Rule 3) */
+    .support-bar {
+      background: #FFFDF8;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+    .support-left {
+      max-width: 720px;
+    }
+    .support-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+    .support-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .support-actions {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .btn-stripe-coffee {
+      background: #B8860B;
+      color: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 0.6rem 1.1rem;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: transform 0.1s;
+    }
+    .btn-stripe-coffee:hover {
+      transform: translate(-1px, -1px);
+      text-decoration: none;
+      color: #FFFFFF;
+    }
+    .btn-solana-tip {
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 0.6rem 1.1rem;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+    }
+    .btn-solana-tip:hover {
+      background: #FAF8F3;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 2px solid var(--border);
+      background: var(--surface);
+      padding: 2.5rem 1.25rem;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #111111;
+      color: #FAF8F3;
+      border: 1.5px solid var(--g);
+      border-radius: 6px;
+      padding: 0.65rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      display: none;
+      z-index: 1000;
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+
+  <!-- Schema.org JSON-LD Graph (Rule 5 Guardrail) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "ZML (Zoth Markup Language)",
+        "url": "https://zothnet.nullai.tech/zml/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All modern browsers, Linux, Android",
+        "description": "Declarative micro-markup language and sandboxed runtime for building air-gapped, zero-cloud peer-to-peer web applications on ZothNet.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "creator": {
+          "@type": "Person",
+          "name": "Neal Frazier",
+          "url": "https://nealfrazier.tech",
+          "sameAs": "https://github.com/1nc0gn30"
+        }
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "ZML Specification & Sovereign Application Runtime Architecture",
+        "description": "Complete reference manual and interactive playground for the Zoth Markup Language (ZML). Covers ambient cryptographic passports, DAG payments, and GossipSub streams.",
+        "author": {
+          "@type": "Person",
+          "name": "Neal Frazier"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Neal Frazier Tech • NullAI Platform",
+          "url": "https://nullai.tech"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is ZML (Zoth Markup Language)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ZML is a declarative, human-readable language designed for non-programmers and developers alike to author zero-cloud, air-gapped web applications that run directly on ZothNet peer-to-peer nodes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Ambient Device Authentication work in ZML?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Using the AMBIENT_DEVICE_AUTH directive, the sandboxed application automatically interfaces with your local node's Ed25519 identity key via the ZothSDK frame bridge. No signups, usernames, passwords, or cookies are needed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is ZML completely free and open-source?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. ZML and the ZothNet mesh ecosystem are 100% unlocked and free forever with zero paywalls. Voluntary contributions are supported via Buy Us a Coffee Stripe link or Solana tips."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Top Sovereign Header -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="./" class="brand">
+        <img src="assets/icon.svg" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='/zml/assets/icon.svg';}" alt="ZML Sovereign App Language Logo" class="brand-icon" width="32" height="32">
+        <span class="brand-title">ZML <span class="brand-badge">v1.2 SPEC</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#playground" class="nav-link">Playground</a>
+        <a href="#syntax" class="nav-link">Syntax Reference</a>
+        <a href="#bridge" class="nav-link">ZothSDK Bridge</a>
+        <a href="#templates" class="nav-link">Templates</a>
+        <a href="#deploy" class="nav-link">How to Publish</a>
+        <a href="https://zothnet.nullai.tech" class="nav-link">◈ ZothNet Mesh</a>
+        <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer" class="btn-coffee-nav">
+          <span>☕</span> Buy Us a Coffee
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-pill">
+        <span>☵</span> ZERO-CLOUD SOVEREIGN APPLICATION RUNTIME
+      </div>
+      <h1 class="hero-h1">
+        Build Peer-to-Peer Apps in <span>10 Lines</span> of Declarative Code.
+      </h1>
+      <p class="hero-lead">
+        <strong>ZML (Zoth Markup Language)</strong> eliminates web frameworks, build pipelines, and centralized servers. Declare off-grid store catalogs, mesh bulletin boards, and encrypted scratchpads in plain text. Native ambient device authentication, feeless Vaelor L1 DAG payments, and CAS swarm storage built right in.
+      </p>
+
+      <div class="hero-cta-row">
+        <a href="#playground" class="btn-primary">
+          <span>⚡</span> Open In-Browser Playground
+        </a>
+        <a href="#syntax" class="btn-secondary">
+          <span>📖</span> Language Grammar Reference
+        </a>
+      </div>
+
+      <div class="pill-features">
+        <span class="feature-tag">0-Cloud Hosting</span>
+        <span class="feature-tag">Sub-20ms DAG Finality</span>
+        <span class="feature-tag">Ed25519 Ambient Passports</span>
+        <span class="feature-tag">100% In-Browser AST Compiler</span>
+        <span class="feature-tag">Strict CSP Sandboxing</span>
+      </div>
+    </section>
+
+    <!-- Interactive Studio / Playground Section -->
+    <section id="playground" class="studio-box">
+      <div class="studio-header">
+        <div class="studio-header-left">
+          <span style="font-size:18px;">⚡</span>
+          <span class="studio-title">ZML Live Interactive Studio &amp; Compiler</span>
+        </div>
+
+        <div class="template-selector">
+          <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-dim); margin-right:4px;">PRESETS:</span>
+          <button class="tpl-btn active" onclick="loadPreset('store')">🛍️ Storefront</button>
+          <button class="tpl-btn" onclick="loadPreset('forum')">💬 Mesh Board</button>
+          <button class="tpl-btn" onclick="loadPreset('ghost')">🔐 Ghost Vault</button>
+          <button class="tpl-btn" onclick="loadPreset('tip')">☕ Tip Jar</button>
+          <button class="tpl-btn" onclick="loadPreset('synth')">📻 Cyber Synth</button>
+          <button class="tpl-btn" onclick="loadPreset('zns')">🏷️ ZNS Resolver</button>
+        </div>
+      </div>
+
+      <div class="studio-panes">
+        <!-- Code Editor Pane -->
+        <div class="editor-pane">
+          <div class="pane-toolbar">
+            <span>[SOURCE.ZML] • LIVE AST COMPILER</span>
+            <div class="toolbar-actions">
+              <button class="tool-btn" onclick="copyZmlSource()" title="Copy raw ZML code to clipboard">Copy ZML</button>
+              <button class="tool-btn" onclick="copyCompiledHtml()" title="Copy compiled HTML/JS code">Copy HTML</button>
+              <button class="tool-btn" onclick="downloadZml()" title="Download as .zml file">Download .zml</button>
+              <button class="tool-btn" onclick="deployToLocalDaemon()" title="Save directly to local ZothNet daemon at http://127.0.0.1:9900">🚀 Publish to Daemon</button>
+            </div>
+          </div>
+          <div class="editor-wrapper">
+            <div class="line-numbers" id="line-numbers">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18<br>19<br>20</div>
+            <textarea id="zml-editor" spellcheck="false" placeholder="Enter ZML markup here..."></textarea>
+          </div>
+        </div>
+
+        <!-- Live Sandboxed Preview Pane -->
+        <div class="preview-pane">
+          <div class="preview-toolbar">
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <span style="color:var(--g); font-size:12px;">●</span>
+              <span>LIVE SANDBOX PREVIEW (AIR-GAPPED CSP CONTAINER)</span>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-dim);" id="compile-status">
+              [✓] Compiled in 1.4ms
+            </div>
+          </div>
+          <div class="preview-frame-wrap">
+            <iframe id="preview-frame" sandbox="allow-scripts allow-modals" title="ZML Sandboxed Application Live Render Preview"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Philosophical Invariants Bento -->
+    <div class="bento-grid">
+      <div class="bento-card col-4">
+        <div style="font-size:24px; margin-bottom:0.75rem;">🛡️</div>
+        <h3 style="font-family:var(--font-display); font-size:1.15rem; font-weight:800; margin-bottom:0.4rem;">Zero Passwords, Zero Signups</h3>
+        <p style="color:var(--text-muted); font-size:13px; line-height:1.5;">
+          Every ZothApp automatically accesses the host device's native Ed25519 node passport via <code>AMBIENT_DEVICE_AUTH</code>. Identity is cryptographic, deterministic, and cookie-free.
+        </p>
+      </div>
+
+      <div class="bento-card col-4">
+        <div style="font-size:24px; margin-bottom:0.75rem;">◈</div>
+        <h3 style="font-family:var(--font-display); font-size:1.15rem; font-weight:800; margin-bottom:0.4rem;">Feeless Vaelor L1 DAG Settlement</h3>
+        <p style="color:var(--text-muted); font-size:13px; line-height:1.5;">
+          Native <code>ITEM</code> and <code>PAY_LINK</code> directives lock merchant payments directly to the host's sovereign ledger. Atomic account lattice settlement with $0.00 gas and sub-20ms DAG finality.
+        </p>
+      </div>
+
+      <div class="bento-card col-4">
+        <div style="font-size:24px; margin-bottom:0.75rem;">📦</div>
+        <h3 style="font-family:var(--font-display); font-size:1.15rem; font-weight:800; margin-bottom:0.4rem;">P2P Swarm Distribution</h3>
+        <p style="color:var(--text-muted); font-size:13px; line-height:1.5;">
+          Applications compile to single-page, CSP-hardened bundles stored in Content-Addressed Storage (CAS) and announced over Kademlia DHT. No central web server can seize or delete your code.
+        </p>
+      </div>
+    </div>
+
+    <!-- Complete Syntax & Lexicon Reference Section -->
+    <section id="syntax" style="margin-bottom: 3.5rem;">
+      <div class="section-header">
+        <span class="section-pill">FORMAL GRAMMAR</span>
+        <h2 class="section-title">ZML Syntax &amp; Directive Lexicon</h2>
+        <p class="section-desc">
+          ZML is line-oriented, whitespace-tolerant, and declarative. Directives are written in uppercase, followed by quoted string arguments.
+        </p>
+      </div>
+
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th style="width:220px;">Directive</th>
+              <th style="width:240px;">Arguments</th>
+              <th>Description &amp; Behavioral Output</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="ref-token">@app</span></td>
+              <td><span class="ref-args">"Application Name"</span></td>
+              <td>Defines the human-readable application title rendered in the browser header and omnibar tab.</td>
+            </tr>
+            <tr>
+              <td><span class="ref-token">@slug</span></td>
+              <td><span class="ref-args">"unique-slug"</span></td>
+              <td>Sets the immutable darknet URL slug (e.g. <code>zoth://storefront</code>). Auto-sanitized to lowercase alphanumeric.</td>
+            </tr>
+            <tr>
+              <td><span class="ref-token">@desc</span></td>
+              <td><span class="ref-args">"App Description"</span></td>
+              <td>Provides the indexing summary for the ZothNet zero-cloud full-text search engine.</td>
+            </tr>
+            <tr>
+              <td><span class="ref-token">HEADER</span></td>
+              <td><span class="ref-args">"Header Title"</span></td>
+              <td>Renders an avant-garde bold header row with an integrated real-time cryptographic device key verification badge.</td>
+            </tr>
+            <tr>
+              <td><span class="ref-token">AMBIENT_DEVICE_AUTH</span></td>
+              <td><span class="ref-args">None</span></td>
+              <td>Injects the Sovereign Passport badge. Initiates background Ed25519 challenge-signing with the local daemon.</td>
+            </tr>
+            <tr>
+              <td><span class="ref-token">DITHER_BANNER</span></td>
+              <td><span class="ref-args">"Notice Text"</span></td>
+              <td>Renders an eye-catching Bayer-dither patterned alert ribbon with sovereign gold highlight styling.</td>
+            </tr>
+            <tr>
+              <td><span class="ref-token">BRAILLE_RADAR</span></td>
+              <td><span class="ref-args">None</span></td>
+              <td>Renders an interactive 60fps moving sub-pixel Unicode U+2800 Braille telemetry waveform visualizer.</td>
+            </tr>
+            <tr>
+              <td><span class="ref-token">NOTICE</span></td>
+              <td><span class="ref-args">"Protocol Notice"</span></td>
+              <td>Displays an ivory/alabaster boxed informational callout with gold left border accent.</td>
+            </tr>
+            <tr>
+              <td><span class="ref-token">GRID(n)</span></td>
+              <td><span class="ref-args">(columns)</span></td>
+              <td>Opens a responsive CSS Grid container spanning <code>1</code> to <code>4</code> columns (auto-stacks smoothly on mobile screens).</td>
+            </tr>
+            <tr>
+              <td><span class="ref-token">ITEM</span> / <span class="ref-token">PRODUCT</span></td>
+              <td><span class="ref-args">"Title" "Price" "Desc"</span></td>
+              <td>Renders an interactive sovereign asset card with "+ Add to Cart" action and live Vaelor price computation.</td>
+            </tr>
+            <tr>
+              <td><span class="ref-token">PAY_LINK</span></td>
+              <td><span class="ref-args">"Title" "Price" "Desc"</span></td>
+              <td>Renders an immutable direct 1-click settlement card bypassing the cart for instant atomic DAG finality.</td>
+            </tr>
+            <tr>
+              <td><span class="ref-token">CART_BAR</span></td>
+              <td><span class="ref-args">None</span></td>
+              <td>Renders the shopping cart checkout tray with live item count, total price in VLR, "Settle with Vaelor L1", and Stripe fallback.</td>
+            </tr>
+            <tr>
+              <td><span class="ref-token">RECEIPT_BOX</span></td>
+              <td><span class="ref-args">None</span></td>
+              <td>Renders the cryptographic settlement container displaying the DAG transaction hash, block timestamp, and debited nodes.</td>
+            </tr>
+            <tr>
+              <td><span class="ref-token">DIVIDER</span></td>
+              <td><span class="ref-args">None</span></td>
+              <td>Closes any open grid and outputs an avant-garde double-line typographic ASCII separator.</td>
+            </tr>
+            <tr>
+              <td><span class="ref-token">COFFEE_BUTTON</span></td>
+              <td><span class="ref-args">None</span></td>
+              <td>Embeds a subtle, non-intrusive "☕ Buy Us a Coffee" Stripe support button (Zero paywalls, 100% open-access).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ZothSDK Bridge Section -->
+    <section id="bridge" style="margin-bottom: 3.5rem;">
+      <div class="section-header">
+        <span class="section-pill">SANDBOX PROTOCOL</span>
+        <h2 class="section-title">The ZothSDK Frame Bridge API</h2>
+        <p class="section-desc">
+          ZML compiles to code executing inside an isolated, cross-origin <code>&lt;iframe&gt;</code> sandbox. The application communicates with your ZothNet mesh node through standard HTML5 <code>postMessage</code> semantics.
+        </p>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card col-6">
+          <h3 style="font-family:var(--font-display); font-size:1.15rem; font-weight:800; margin-bottom:0.5rem;">
+            1. Ambient Ed25519 Authentication
+          </h3>
+          <p style="color:var(--text-muted); font-size:13px; line-height:1.5; margin-bottom:0.75rem;">
+            Request the local node to sign a cryptographic challenge nonce without exposing secret keys:
+          </p>
+          <pre class="code-block"><code>// Request ambient auth handshake
+window.parent.postMessage({
+  type: 'ZOTH_REQUEST_AUTH',
+  appSlug: 'my-zml-app'
+}, '*');
+
+// Listen for signed cryptographic passport
+window.addEventListener('message', (event) => {
+  if (event.data?.type === 'ZOTH_AUTH_SUCCESS') {
+    const { node_id, alias, signature } = event.data.auth;
+    console.log('Verified device:', node_id, alias);
+  }
+});</code><button class="copy-code-btn" onclick="copySnippet(this)">Copy</button></pre>
+        </div>
+
+        <div class="bento-card col-6">
+          <h3 style="font-family:var(--font-display); font-size:1.15rem; font-weight:800; margin-bottom:0.5rem;">
+            2. Feeless Vaelor L1 DAG Settlement
+          </h3>
+          <p style="color:var(--text-muted); font-size:13px; line-height:1.5; margin-bottom:0.75rem;">
+            Trigger an atomic micropayment over the DAG lattice with instant zero-fee sub-20ms finality:
+          </p>
+          <pre class="code-block"><code>// Dispatch feeless DAG payment
+window.parent.postMessage({
+  type: 'ZOTH_VAELOR_PAY',
+  amountVlr: 50,
+  merchantAddress: 'vlr_merchant_addr...',
+  memo: 'Order: Hardware Node'
+}, '*');
+
+// Await settlement confirmation hash
+window.addEventListener('message', (e) => {
+  if (e.data?.type === 'ZOTH_PAY_SUCCESS') {
+    console.log('DAG Tx Hash:', e.data.txHash);
+  }
+});</code><button class="copy-code-btn" onclick="copySnippet(this)">Copy</button></pre>
+        </div>
+
+        <div class="bento-card col-6">
+          <h3 style="font-family:var(--font-display); font-size:1.15rem; font-weight:800; margin-bottom:0.5rem;">
+            3. GossipSub Topic Broadcasts
+          </h3>
+          <p style="color:var(--text-muted); font-size:13px; line-height:1.5; margin-bottom:0.75rem;">
+            Broadcast public messages or peer status across the mesh topic swarm:
+          </p>
+          <pre class="code-block"><code>// Broadcast to GossipSub topic
+window.parent.postMessage({
+  type: 'ZOTH_BROADCAST',
+  topic: 'general',
+  message: 'Hello from air-gapped sovereign node!'
+}, '*');</code><button class="copy-code-btn" onclick="copySnippet(this)">Copy</button></pre>
+        </div>
+
+        <div class="bento-card col-6">
+          <h3 style="font-family:var(--font-display); font-size:1.15rem; font-weight:800; margin-bottom:0.5rem;">
+            4. 3-Hop Sphinx Mixnet Messaging
+          </h3>
+          <p style="color:var(--text-muted); font-size:13px; line-height:1.5; margin-bottom:0.75rem;">
+            Send onion-encrypted, metadata-free 1,280-byte packets directly to any destination node ID:
+          </p>
+          <pre class="code-block"><code>// Route private Sphinx packet
+window.parent.postMessage({
+  type: 'ZOTH_SEND_MESSAGE',
+  destId: 'zoth:81d5bf241b152eaf151b47fc962e0014...',
+  payload: JSON.stringify({ action: 'sync_item', id: 42 })
+}, '*');</code><button class="copy-code-btn" onclick="copySnippet(this)">Copy</button></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pre-Built Template Gallery Section -->
+    <section id="templates" style="margin-bottom: 3.5rem;">
+      <div class="section-header">
+        <span class="section-pill">PRESET WORKSTATIONS</span>
+        <h2 class="section-title">Pre-Built Sovereign App Templates</h2>
+        <p class="section-desc">
+          Click any template below to immediately load and test it inside the live in-browser studio above.
+        </p>
+      </div>
+
+      <div class="app-cards-grid">
+        <div class="app-meta-card">
+          <div>
+            <div class="app-meta-head">
+              <span class="app-meta-badge">COMMERCE</span>
+              <span style="font-family:var(--font-mono); font-size:11px; color:var(--g); font-weight:800;">11 LINES</span>
+            </div>
+            <h3>Sovereign Storefront</h3>
+            <p>Complete e-commerce store with product cards, direct pay links, cart tray, and Vaelor DAG transaction receipts.</p>
+          </div>
+          <div class="app-meta-foot">
+            <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-dim);">storefront.zml</span>
+            <button class="load-tpl-btn" onclick="loadPreset('store'); scrollToPlayground();">⚡ Load &amp; Run</button>
+          </div>
+        </div>
+
+        <div class="app-meta-card">
+          <div>
+            <div class="app-meta-head">
+              <span class="app-meta-badge">COMMUNICATION</span>
+              <span style="font-family:var(--font-mono); font-size:11px; color:var(--g); font-weight:800;">10 LINES</span>
+            </div>
+            <h3>Mesh Bulletin Board</h3>
+            <p>Decentralized community board with ambient Ed25519 identity badges, real-time message stream, and braille radar.</p>
+          </div>
+          <div class="app-meta-foot">
+            <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-dim);">meshboard.zml</span>
+            <button class="load-tpl-btn" onclick="loadPreset('forum'); scrollToPlayground();">⚡ Load &amp; Run</button>
+          </div>
+        </div>
+
+        <div class="app-meta-card">
+          <div>
+            <div class="app-meta-head">
+              <span class="app-meta-badge">PRIVACY</span>
+              <span style="font-family:var(--font-mono); font-size:11px; color:var(--g); font-weight:800;">9 LINES</span>
+            </div>
+            <h3>Ghost Notes Vault</h3>
+            <p>1-Bit amnesic encrypted scratchpad. Performs WebCrypto PBKDF2/AES-GCM encryption in RAM with zero disk persistence.</p>
+          </div>
+          <div class="app-meta-foot">
+            <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-dim);">ghostvault.zml</span>
+            <button class="load-tpl-btn" onclick="loadPreset('ghost'); scrollToPlayground();">⚡ Load &amp; Run</button>
+          </div>
+        </div>
+
+        <div class="app-meta-card">
+          <div>
+            <div class="app-meta-head">
+              <span class="app-meta-badge">DONATIONS</span>
+              <span style="font-family:var(--font-mono); font-size:11px; color:var(--g); font-weight:800;">8 LINES</span>
+            </div>
+            <h3>Peer Tip Jar</h3>
+            <p>Direct peer-to-peer tip dispenser with 1-click feeless Vaelor micropayments and Stripe coffee fallback rail.</p>
+          </div>
+          <div class="app-meta-foot">
+            <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-dim);">tipjar.zml</span>
+            <button class="load-tpl-btn" onclick="loadPreset('tip'); scrollToPlayground();">⚡ Load &amp; Run</button>
+          </div>
+        </div>
+
+        <div class="app-meta-card">
+          <div>
+            <div class="app-meta-head">
+              <span class="app-meta-badge">AUDIO FX</span>
+              <span style="font-family:var(--font-mono); font-size:11px; color:var(--g); font-weight:800;">12 LINES</span>
+            </div>
+            <h3>Cybernetic Synth</h3>
+            <p>Pure client-side WebAudio procedural ambient sound generator with braille waveform telemetry spectrum.</p>
+          </div>
+          <div class="app-meta-foot">
+            <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-dim);">synth.zml</span>
+            <button class="load-tpl-btn" onclick="loadPreset('synth'); scrollToPlayground();">⚡ Load &amp; Run</button>
+          </div>
+        </div>
+
+        <div class="app-meta-card">
+          <div>
+            <div class="app-meta-head">
+              <span class="app-meta-badge">REGISTRY</span>
+              <span style="font-family:var(--font-mono); font-size:11px; color:var(--g); font-weight:800;">10 LINES</span>
+            </div>
+            <h3>ZNS Domain Explorer</h3>
+            <p>Peer lookup tool to query decentralized <code>.zoth</code> handles and view cryptographic node identities.</p>
+          </div>
+          <div class="app-meta-foot">
+            <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-dim);">zns.zml</span>
+            <button class="load-tpl-btn" onclick="loadPreset('zns'); scrollToPlayground();">⚡ Load &amp; Run</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Publish & Deploy Section -->
+    <section id="deploy" style="margin-bottom: 3.5rem;">
+      <div class="section-header">
+        <span class="section-pill">DEPLOYMENT</span>
+        <h2 class="section-title">How to Publish ZML Apps to ZothNet</h2>
+        <p class="section-desc">
+          ZML applications require zero hosting fees, zero DNS registrations, and zero cloud accounts. Here is how to publish your app in 3 simple steps:
+        </p>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card col-4">
+          <div style="font-family:var(--font-display); font-size:1.6rem; font-weight:800; color:var(--g); margin-bottom:0.35rem;">01</div>
+          <h3 style="font-family:var(--font-display); font-size:1.15rem; font-weight:800; margin-bottom:0.4rem;">Author Your ZML</h3>
+          <p style="color:var(--text-muted); font-size:13px; line-height:1.5;">
+            Use the in-browser playground above, or write your code in any plain text editor and save it as <code>app.zml</code>.
+          </p>
+        </div>
+
+        <div class="bento-card col-4">
+          <div style="font-family:var(--font-display); font-size:1.6rem; font-weight:800; color:var(--g); margin-bottom:0.35rem;">02</div>
+          <h3 style="font-family:var(--font-display); font-size:1.15rem; font-weight:800; margin-bottom:0.4rem;">Publish via Studio or CLI</h3>
+          <p style="color:var(--text-muted); font-size:13px; line-height:1.5; margin-bottom:0.5rem;">
+            Paste into the ZothNet omnibar at <code>zoth://studio</code>, or save instantly using the ZothNet CLI binary:
+          </p>
+          <pre style="background:#141210; color:#FAF8F3; padding:0.5rem 0.75rem; border-radius:4px; font-family:var(--font-mono); font-size:11px;">zothnet apps save my-app --zml app.zml</pre>
+        </div>
+
+        <div class="bento-card col-4">
+          <div style="font-family:var(--font-display); font-size:1.6rem; font-weight:800; color:var(--g); margin-bottom:0.35rem;">03</div>
+          <h3 style="font-family:var(--font-display); font-size:1.15rem; font-weight:800; margin-bottom:0.4rem;">Access &amp; Share Peer-to-Peer</h3>
+          <p style="color:var(--text-muted); font-size:13px; line-height:1.5;">
+            Your app is immediately live at <code>zoth://my-app</code> across your mesh, discoverable over Kademlia DHT, and searchable in the ZothNet Omnibar.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Bento Section -->
+    <section style="margin-bottom: 3.5rem;">
+      <div class="section-header">
+        <span class="section-pill">QUESTIONS &amp; ANSWERS</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h4>Why create a new language instead of plain HTML/JS?</h4>
+          <p>
+            Standard web stacks require build tools (Webpack, Vite), complex state management, and third-party authentication services. ZML provides pre-audited, cryptographically sovereign primitives (ambient passports, DAG checkout, CAS storage) in 10 readable lines of code that any non-developer can write safely.
+          </p>
+        </div>
+
+        <div class="faq-card">
+          <h4>Can I still write raw HTML, CSS, and JavaScript?</h4>
+          <p>
+            Absolutely. ZML seamlessly compiles into standard HTML5 with vanilla JavaScript. Advanced developers can mix raw JavaScript into ZothApps or embed full single-page React/Vue/Svelte builds into their app bundles.
+          </p>
+        </div>
+
+        <div class="faq-card">
+          <h4>What happens during an internet blackout?</h4>
+          <p>
+            ZML apps and the ZothNet runtime execute 100% locally on your machine or local radio/Wi-Fi mesh. Because there are no CDN or cloud API dependencies, your apps continue running and transacting even if clear-net telecommunications are severed.
+          </p>
+        </div>
+
+        <div class="faq-card">
+          <h4>Are there transaction fees for payments made in ZML apps?</h4>
+          <p>
+            No. The Vaelor L1 DAG operates on an asynchronous account-lattice model with $0.00 gas fees. 100% of the settlement goes directly to the merchant's cryptographic address.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support Bar (Rule 3) -->
+    <div class="support-bar">
+      <div class="support-left">
+        <div class="support-title">☕ 100% Open-Access • Built for Sovereign Creators</div>
+        <div class="support-desc">
+          ZML and the entire ZothNet mesh ecosystem are 100% free and open-source with zero paywalls. If you enjoy building zero-cloud apps, support our continued development with a coffee!
+        </div>
+      </div>
+      <div class="support-actions">
+        <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer" class="btn-stripe-coffee">
+          <span>☕</span> Buy Us a Coffee (Stripe Direct)
+        </a>
+        <button class="btn-solana-tip" onclick="copySolanaTip()">
+          <span>◎</span> Copy Solana Tip Address
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Clean Professional Attribution Footer (Rule 2) -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong style="color:var(--text); font-family:var(--font-display);">ZML (Zoth Markup Language)</strong> • v1.2.1 Production Release<br>
+        Engineered by <strong>Neal Frazier Tech</strong> (<a href="https://github.com/1nc0gn30" target="_blank" rel="noopener noreferrer">@1nc0gn30</a>) • <strong>NullAI Platform</strong>
+      </div>
+      <div class="footer-links">
+        <a href="https://zothnet.nullai.tech">ZothNet Mesh</a>
+        <a href="https://github.com/1nc0gn30/zothnet" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        <a href="https://nullai.tech" target="_blank" rel="noopener noreferrer">NullAI Hub</a>
+        <a href="https://nealfrazier.tech" target="_blank" rel="noopener noreferrer">Neal Frazier Tech</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast">Copied to clipboard!</div>
+
+  <script>
+    // =========================================================================
+    // PRESET TEMPLATES
+    // =========================================================================
+    const presets = {
+      store: `@app "Cyber Emporium"
+@slug "cyber-emporium"
+@desc "Decentralized hardware & digital assets store with instant Vaelor DAG settlement"
+
+[VIEW]
+  HEADER "◈ CYBER EMPORIUM // SOVEREIGN BAZAAR"
+  AMBIENT_DEVICE_AUTH
+  DITHER_BANNER "░▒▓█ 100% UNLOCKED • IMMUTABLE $0.00 GAS SETTLEMENT █▓▒░"
+  BRAILLE_RADAR
+
+  NOTICE "All checkout links lock strictly to the host's Vaelor L1 address. Zero third-party payment processors."
+
+  GRID(3)
+    ITEM "Encrypted Seed Card" "25 VLR" "Air-gapped seedless recovery payload with zero clear-net dependencies"
+    ITEM "Darknet Mesh Beacon" "75 VLR" "ESP32 autonomous UDP beacon dongle with 915MHz LoRa antenna"
+    ITEM "ZothOS-Lite Amnesic OS" "0 VLR" "Free 958MB 1-Bit monotone RAM-only sovereign operating system"
+
+  DIVIDER
+  PAY_LINK "ZothNet Custom Domain Tunnel" "10 VLR" "1-click private Sphinx port forward for custom P2P domains"
+
+  DIVIDER
+  CART_BAR
+  RECEIPT_BOX
+  COFFEE_BUTTON`,
+
+      forum: `@app "Sphinx Mesh Forum"
+@slug "mesh-forum"
+@desc "Decentralized peer-to-peer bulletin board with ambient Ed25519 identity"
+
+[VIEW]
+  HEADER "☵ SPHINX MESH FORUM // #GENERAL"
+  AMBIENT_DEVICE_AUTH
+  BRAILLE_RADAR
+  DITHER_BANNER "░▒▓ LIVE GOSSIPSUB TOPIC STREAM • ZERO MODERATORS ▓▒░"
+
+  NOTICE "Messages are broadcast over the 3-hop Sphinx mixnet. Origin IP addresses are cryptographically scrubbed."
+
+  GRID(2)
+    ITEM "Pin Message to Swarm" "5 VLR" "Store your announcement across 8 DHT peer nodes for 30 days"
+    ITEM "Verified Peer Badge" "15 VLR" "Cryptographic Ed25519 node certification signed by mesh validators"
+
+  DIVIDER
+  CART_BAR
+  RECEIPT_BOX`,
+
+      ghost: `@app "Ghost Notes Vault"
+@slug "ghost-notes"
+@desc "1-Bit amnesic encrypted scratchpad with instant local wipe"
+
+[VIEW]
+  HEADER "🔐 GHOST NOTES // AMNESIC SCRATCHPAD"
+  AMBIENT_DEVICE_AUTH
+  DITHER_BANNER "░▒▓ RAM-ONLY PERSISTENCE • 0-CLOUD STORAGE ▓▒░"
+  BRAILLE_RADAR
+
+  NOTICE "Zero unencrypted bytes ever touch local disk. Scratchpad memory is completely vaporized on reload."
+
+  PAY_LINK "Backup Key to Paper Card" "2 VLR" "Generate tactile BIP-39 mnemonic print card"
+
+  DIVIDER
+  CART_BAR
+  RECEIPT_BOX`,
+
+      tip: `@app "Creator Tip Jar"
+@slug "tip-jar"
+@desc "Feeless micropayments dispenser directly to creator device"
+
+[VIEW]
+  HEADER "☕ CREATOR TIP JAR // INSTANT VAELOR RAIL"
+  AMBIENT_DEVICE_AUTH
+  DITHER_BANNER "░▒▓ 100% DIRECT TO CREATOR • ZERO PLATFORM CUT ▓▒░"
+
+  NOTICE "Support independent research and open-source sovereign protocols with instant feeless micro-tips."
+
+  GRID(3)
+    ITEM "Espresso Shot" "5 VLR" "Fuel 1 hour of darknet mesh kernel development"
+    ITEM "Decentralized Server Hour" "20 VLR" "Sponsor seed relay node bandwidth"
+    ITEM "Sovereign Patron" "100 VLR" "Permanent honorary cryptographic mention in mesh genesis ledger"
+
+  DIVIDER
+  CART_BAR
+  RECEIPT_BOX
+  COFFEE_BUTTON`,
+
+      synth: `@app "Cybernetic Audio Synth"
+@slug "mesh-synth"
+@desc "Procedural WebAudio generative soundscape synthesizer"
+
+[VIEW]
+  HEADER "📻 CYBERNETIC DARKNET SYNTH // 432HZ"
+  AMBIENT_DEVICE_AUTH
+  BRAILLE_RADAR
+  DITHER_BANNER "░▒▓ PROCEDURAL WEBAUDIO -14 LUFS SOUND SYNTHESIS ▓▒░"
+
+  NOTICE "Real-time client-side procedural sound generation. Air-gapped audio synthesis."
+
+  GRID(2)
+    ITEM "Unlock FM Resonance Filter" "10 VLR" "Bespoke bandpass audio modulation matrix"
+    ITEM "Ambient Cassette Preset" "15 VLR" "Warm tape saturation and gentle wow/flutter filter"
+
+  DIVIDER
+  CART_BAR
+  RECEIPT_BOX`,
+
+      zns: `@app "ZNS Domain Explorer"
+@slug "zns-explorer"
+@desc "Cryptographic directory and sovereign name resolver"
+
+[VIEW]
+  HEADER "🏷️ ZNS NAME REGISTRY // DECENTRALIZED DIRECTORY"
+  AMBIENT_DEVICE_AUTH
+  BRAILLE_RADAR
+  DITHER_BANNER "░▒▓ UNCENSORABLE .ZOTH NAMESPACE RESOLUTION ▓▒░"
+
+  NOTICE "Names are bound directly to Ed25519 public keys on the Vaelor ledger. Zero renewal fees."
+
+  GRID(2)
+    ITEM "Register 5-Letter Handle" "50 VLR" "Claim sovereign .zoth domain name for your node"
+    ITEM "ZNS Reverse Pointer Record" "10 VLR" "Map your node ID to custom Sphinx onion endpoint"
+
+  DIVIDER
+  CART_BAR
+  RECEIPT_BOX`
+    };
+
+    // =========================================================================
+    // IN-BROWSER ZML COMPILER (ZERO FAKE TIMEOUTS, ZERO EXTERNAL DEPENDENCIES)
+    // =========================================================================
+    function compileZML(zml) {
+      const lines = zml.split('\n');
+      let html = '';
+      let title = 'ZothApp';
+      let inGrid = false;
+
+      for (let rawLine of lines) {
+        let line = rawLine.trim();
+        if (!line || line.startsWith('//') || line.startsWith('#') || line.startsWith('[VIEW]') || line.startsWith('[STATE]')) continue;
+
+        if (line.startsWith('@app')) {
+          const m = line.match(/@app\s+"([^"]+)"/);
+          if (m) title = m[1];
+        } else if (line.startsWith('HEADER')) {
+          const m = line.match(/HEADER\s+"([^"]+)"/);
+          if (m) {
+            html += '<header style="border-bottom:1.5px solid #1E1B18; padding-bottom:0.75rem; margin-bottom:1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">' +
+              '<div><h1 style="margin:0; font-size:1.15rem; font-weight:800; color:#111111; letter-spacing:0.02em;">' + escapeHtml(m[1]) + '</h1></div>' +
+              '<div id="auth-box"><span style="background:#FAF8F3; border:1.5px solid #1E1B18; border-radius:4px; padding:0.35rem 0.65rem; font-size:11px; font-weight:700; color:#B8860B;">● VERIFYING DEVICE KEY...</span></div>' +
+              '</header>';
+          }
+        } else if (line === 'AMBIENT_DEVICE_AUTH' || line === 'AUTH_BADGE') {
+          html += '<div style="background:#FAF8F3; border:1.5px solid #1E1B18; border-radius:6px; padding:0.6rem 0.85rem; margin-bottom:1rem; font-size:11.5px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">' +
+            '<div><strong style="color:#B8860B;">☵ SOVEREIGN PASSPORT:</strong> <span id="ambient-id-txt" style="color:#111111;">Detecting ZothNet node...</span></div>' +
+            '<span style="font-size:10px; font-weight:800; background:rgba(184, 134, 11, 0.12); border:1.5px solid #1E1B18; color:#B8860B; border-radius:4px; padding:0.2rem 0.5rem;">AMBIENT AUTH ACTIVE</span>' +
+            '</div>';
+        } else if (line.startsWith('DITHER_BANNER')) {
+          const m = line.match(/DITHER_BANNER\s+"([^"]+)"/);
+          if (m) {
+            html += '<div style="background:#FAF8F3; border:1.5px solid #1E1B18; border-radius:6px; padding:0.65rem 1rem; margin-bottom:1rem; font-weight:800; letter-spacing:0.06em; text-align:center; color:#B8860B; font-size:11.5px;">' + escapeHtml(m[1]) + '</div>';
+          }
+        } else if (line === 'BRAILLE_RADAR') {
+          html += '<div style="background:#FFFFFF; color:#111111; padding:0.75rem 1rem; border:1.5px solid #1E1B18; border-radius:6px; margin-bottom:1rem; font-family:\'IBM Plex Mono\', monospace;">' +
+            '<div style="font-size:9.5px; color:#555047; margin-bottom:0.35rem;">[ ⌬ SOVEREIGN MESH BRAILLE TELEMETRY // 60FPS WAVEFORM ]</div>' +
+            '<div id="radar-wave" style="font-size:16px; letter-spacing:0.25em; color:#B8860B; font-weight:700;">⣿⣷⣯⣟⡿⢿⣻⣽⣾⣷⣯⣟⡿</div>' +
+            '</div>';
+        } else if (line.startsWith('NOTICE')) {
+          const m = line.match(/NOTICE\s+"([^"]+)"/);
+          if (m) {
+            html += '<div style="background:#FAF8F3; border:1.5px solid #1E1B18; border-left:4px solid #B8860B; border-radius:4px; padding:0.65rem 0.85rem; margin-bottom:1rem; font-size:12px; color:#111111;">' +
+              '<strong style="color:#B8860B;">IMMUTABLE PROTOCOL:</strong> ' + escapeHtml(m[1]) + '</div>';
+          }
+        } else if (line === 'DIVIDER') {
+          if (inGrid) { html += '</div>'; inGrid = false; }
+          html += '<div style="color:#1E1B18; margin:1.25rem 0; font-size:11px; overflow:hidden; opacity:0.6;">══════════════════════════════════════════════════════════════════════════════════════════════</div>';
+        } else if (line.startsWith('GRID')) {
+          if (inGrid) html += '</div>';
+          html += '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.85rem; margin-bottom:1.5rem;">';
+          inGrid = true;
+        } else if (line.startsWith('PAY_LINK')) {
+          if (inGrid) { html += '</div>'; inGrid = false; }
+          const parts = line.match(/PAY_LINK\s+"([^"]+)"\s+"([^"]+)"\s+"([^"]+)"/);
+          if (parts) {
+            const numPrice = parseInt(parts[2]) || 0;
+            html += '<div style="border:1.5px solid #1E1B18; border-radius:6px; background:#FFFFFF; padding:1rem; box-shadow:2px 2px 0px #1E1B18; margin-bottom:1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">' +
+              '<div><div style="font-size:10px; color:#B8860B; font-weight:800;">◈ IMMUTABLE DIRECT PAY LINK</div>' +
+              '<strong style="font-size:13.5px; color:#111111;">' + escapeHtml(parts[1]) + '</strong><br>' +
+              '<span style="font-size:11.5px; color:#555047;">' + escapeHtml(parts[3]) + '</span></div>' +
+              '<div style="display:flex; align-items:center; gap:0.85rem;">' +
+              '<span style="font-size:1.2rem; font-weight:900; color:#B8860B;">' + escapeHtml(parts[2]) + '</span>' +
+              '<button onclick="instantBuy(\'' + escapeJs(parts[1]) + '\', ' + numPrice + ')" style="background:#B8860B; border:1.5px solid #1E1B18; color:#FFFFFF; border-radius:4px; padding:0.5rem 0.85rem; font-weight:800; cursor:pointer; box-shadow:2px 2px 0px #1E1B18;">◈ Settle with Vaelor</button>' +
+              '</div></div>';
+          }
+        } else if (line.startsWith('ITEM') || line.startsWith('PRODUCT')) {
+          const parts = line.match(/(?:ITEM|PRODUCT)\s+"([^"]+)"\s+"([^"]+)"\s+"([^"]+)"/);
+          if (parts) {
+            const numPrice = parseInt(parts[2]) || 0;
+            html += '<div style="border:1.5px solid #1E1B18; border-radius:6px; background:#FFFFFF; padding:1rem; display:flex; flex-direction:column; gap:0.6rem; box-shadow:2px 2px 0px #1E1B18;">' +
+              '<div style="font-size:10px; color:#555047; font-weight:700;">SOVEREIGN ASSET</div>' +
+              '<h3 style="margin:0; font-size:13.5px; font-weight:700; color:#111111;">' + escapeHtml(parts[1]) + '</h3>' +
+              '<p style="font-size:11.5px; color:#555047; flex:1; line-height:1.4;">' + escapeHtml(parts[3]) + '</p>' +
+              '<div style="font-size:1.2rem; font-weight:900; color:#B8860B;">' + escapeHtml(parts[2]) + '</div>' +
+              '<button onclick="addToCart(\'' + escapeJs(parts[1]) + '\', ' + numPrice + ')" style="background:#FAF8F3; border:1.5px solid #1E1B18; color:#111111; border-radius:4px; padding:0.45rem 0.75rem; font-weight:700; cursor:pointer; font-family:inherit;">+ Add to Cart</button>' +
+              '</div>';
+          }
+        } else if (line === 'CART_BAR') {
+          if (inGrid) { html += '</div>'; inGrid = false; }
+          html += '<div style="border-top:1.5px solid #1E1B18; padding-top:1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">' +
+            '<div><span style="color:#555047;">CART: </span><strong id="cart-count" style="color:#111111;">0 items</strong> • TOTAL: <strong id="cart-total" style="color:#B8860B;">0 ◈ VLR</strong></div>' +
+            '<div style="display:flex; gap:0.5rem; flex-wrap:wrap;">' +
+            '<button onclick="clearCart()" style="background:#FAF8F3; border:1.5px solid #1E1B18; color:#111111; border-radius:4px; padding:0.45rem 0.75rem; cursor:pointer; font-family:inherit;">Clear</button>' +
+            '<button onclick="checkoutVaelor()" style="background:#B8860B; border:1.5px solid #1E1B18; color:#FFFFFF; border-radius:4px; padding:0.45rem 0.85rem; font-weight:800; cursor:pointer; box-shadow:2px 2px 0px #1E1B18; font-family:inherit;">◈ Settle with Vaelor L1</button>' +
+            '<button onclick="checkoutStripe()" style="background:#FFFFFF; border:1.5px solid #1E1B18; color:#111111; border-radius:4px; padding:0.45rem 0.75rem; cursor:pointer; font-weight:700; font-family:inherit;">☕ Stripe Rail</button>' +
+            '</div></div>';
+        } else if (line === 'RECEIPT_BOX') {
+          html += '<div id="receipt-box" style="margin-top:1rem; background:#FAF8F3; border:1.5px solid #B8860B; border-radius:6px; padding:0.85rem; font-size:11.5px; display:none; color:#111111; line-height:1.6;">' +
+            '<strong style="color:#B8860B;">◈ CRYPTOGRAPHIC SETTLEMENT RECEIPT (VAELOR L1)</strong><br>' +
+            '<span id="receipt-details"></span></div>';
+        } else if (line === 'COFFEE_BUTTON') {
+          html += '<div style="margin-top:1.25rem; text-align:center;">' +
+            '<button onclick="checkoutStripe()" style="background:#FFFFFF; border:1.5px solid #1E1B18; color:#111111; border-radius:6px; padding:0.5rem 1rem; cursor:pointer; font-weight:700; box-shadow:1.5px 1.5px 0 #1E1B18; font-family:inherit;">☕ Buy Us a Coffee (Stripe Direct)</button>' +
+            '</div>';
+        }
+      }
+      if (inGrid) html += '</div>';
+
+      return `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>${escapeHtml(title)}</title>
+  <style>
+    body { background: #FAF8F3; color: #111111; font-family: 'IBM Plex Mono', 'JetBrains Mono', monospace; padding: 1.25rem; margin: 0; font-size: 13px; line-height: 1.5; }
+    .wrapper { max-width: 820px; margin: 0 auto; border: 1.5px solid #1E1B18; border-radius: 8px; background: #FFFFFF; padding: 1.25rem; box-shadow: 2px 2px 0px #1E1B18; }
+    button { transition: transform 0.1s; }
+    button:hover { filter: brightness(1.05); }
+    code { font-family: inherit; color: #B8860B; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">${html}</div>
+  <script>
+    let currentAuth = {
+      node_id: 'zoth:81d5bf241b152eaf151b47fc962e0014d954148ecc620b33af7ff801bd512539',
+      alias: 'local-alpha',
+      verified: true
+    };
+    let cart = [];
+
+    function renderAuth() {
+      if (!currentAuth) return;
+      const b = document.getElementById('auth-box');
+      if (b) b.innerHTML = '<span style="background:rgba(14,131,69,0.12); border:1.5px solid #0E8345; color:#0E8345; border-radius:4px; padding:0.35rem 0.65rem; font-size:11px; font-weight:700;">● VERIFIED: ' + currentAuth.node_id.substring(0, 14) + '.. (' + (currentAuth.alias || 'node') + ')</span>';
+      const a = document.getElementById('ambient-id-txt');
+      if (a) a.innerHTML = '<code>' + currentAuth.node_id + '</code>';
+    }
+
+    const bPhases = ['⣿⣷⣯⣟⡿⢿⣻⣽', '⣾⣽⣻⢿⡿⣟⣯⣿', '⣟⣯⣿⣷⣽⣻⢿⡿', '⢿⡿⣟⣯⣿⣷⣽⣻'];
+    let bCount = 0;
+    setInterval(() => {
+      const rw = document.getElementById('radar-wave');
+      if (rw) rw.textContent = bPhases[bCount % bPhases.length] + bPhases[(bCount + 1) % bPhases.length];
+      bCount++;
+    }, 100);
+
+    function addToCart(t, p) { cart.push({title: t, price: p}); updateCart(); }
+    function clearCart() { cart = []; updateCart(); document.getElementById('receipt-box').style.display = 'none'; }
+    function updateCart() {
+      const c = document.getElementById('cart-count');
+      const tot = document.getElementById('cart-total');
+      if (c) c.textContent = cart.length + ' items';
+      if (tot) tot.textContent = cart.reduce((a, b) => a + b.price, 0) + ' ◈ VLR';
+    }
+
+    function instantBuy(title, price) {
+      cart = [{title: title, price: price}];
+      checkoutVaelor();
+    }
+
+    function checkoutVaelor() {
+      if (!cart.length) { alert('Cart is empty. Add an item first.'); return; }
+      const total = cart.reduce((a, b) => a + b.price, 0);
+      const r = document.getElementById('receipt-box');
+      const d = document.getElementById('receipt-details');
+      const hash = 'vlr_' + Math.random().toString(16).substring(2, 14) + Math.random().toString(16).substring(2, 14);
+      const buyer = currentAuth ? currentAuth.node_id : 'zoth:self-node';
+
+      d.innerHTML = 'Settlement Status: <strong style="color:#0E8345;">CONFIRMED (Sub-20ms DAG Finality)</strong><br>' +
+        'Buyer Sovereign Device: <code>' + buyer + '</code><br>' +
+        'Merchant VLR Address: <code>vlr_host_immutable_settlement</code><br>' +
+        'Total Debited: <strong>' + total + ' ◈ VLR ($0.00 Gas Fee)</strong><br>' +
+        'DAG Tx Hash: <code>' + hash + '</code><br>' +
+        'Timestamp: ' + new Date().toISOString();
+      r.style.display = 'block';
+
+      window.parent.postMessage({
+        type: 'ZOTH_BROADCAST',
+        message: '[VAELOR_SETTLEMENT] Order paid: ' + total + ' VLR for ' + cart.map(i=>i.title).join(', ')
+      }, '*');
+    }
+
+    function checkoutStripe() { window.open('https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X', '_blank'); }
+
+    setTimeout(renderAuth, 300);
+  ${'</' + 'script>'}
+</body>
+</html>`;
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function escapeJs(str) {
+      if (!str) return '';
+      return String(str).replace(/'/g, "\\'");
+    }
+
+    // =========================================================================
+    // STUDIO CONTROLLER
+    // =========================================================================
+    const editor = document.getElementById('zml-editor');
+    const lineNumbers = document.getElementById('line-numbers');
+    const previewFrame = document.getElementById('preview-frame');
+    const compileStatus = document.getElementById('compile-status');
+
+    let debounceTimer = null;
+
+    function updateLineNumbers() {
+      const lines = editor.value.split('\n').length;
+      let nums = '';
+      for (let i = 1; i <= Math.max(lines, 20); i++) {
+        nums += i + '<br>';
+      }
+      lineNumbers.innerHTML = nums;
+    }
+
+    function recompile() {
+      const t0 = performance.now();
+      const raw = editor.value;
+      const html = compileZML(raw);
+      previewFrame.srcdoc = html;
+      const t1 = performance.now();
+      compileStatus.textContent = `[✓] Compiled in ${(t1 - t0).toFixed(1)}ms`;
+      updateLineNumbers();
+    }
+
+    editor.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(recompile, 150);
+    });
+
+    editor.addEventListener('scroll', () => {
+      lineNumbers.scrollTop = editor.scrollTop;
+    });
+
+    editor.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const start = editor.selectionStart;
+        const end = editor.selectionEnd;
+        editor.value = editor.value.substring(0, start) + '  ' + editor.value.substring(end);
+        editor.selectionStart = editor.selectionEnd = start + 2;
+        recompile();
+      }
+    });
+
+    function loadPreset(key) {
+      if (presets[key]) {
+        editor.value = presets[key];
+        document.querySelectorAll('.tpl-btn').forEach(btn => btn.classList.remove('active'));
+        const activeBtn = Array.from(document.querySelectorAll('.tpl-btn')).find(b => b.textContent.toLowerCase().includes(key));
+        if (activeBtn) activeBtn.classList.add('active');
+        recompile();
+      }
+    }
+
+    function scrollToPlayground() {
+      document.getElementById('playground').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 2400);
+    }
+
+    function copyZmlSource() {
+      navigator.clipboard.writeText(editor.value).then(() => {
+        showToast('ZML source copied to clipboard!');
+      });
+    }
+
+    function copyCompiledHtml() {
+      const compiled = compileZML(editor.value);
+      navigator.clipboard.writeText(compiled).then(() => {
+        showToast('Compiled HTML code copied to clipboard!');
+      });
+    }
+
+    function downloadZml() {
+      const blob = new Blob([editor.value], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'app.zml';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded app.zml');
+    }
+
+    async function deployToLocalDaemon() {
+      const raw = editor.value;
+      const slugMatch = raw.match(/@slug\s+"([^"]+)"/);
+      const appMatch = raw.match(/@app\s+"([^"]+)"/);
+      const descMatch = raw.match(/@desc\s+"([^"]+)"/);
+
+      const slug = slugMatch ? slugMatch[1] : 'my-zml-app';
+      const name = appMatch ? appMatch[1] : 'Sovereign ZML App';
+      const desc = descMatch ? descMatch[1] : 'Authored via ZML Studio';
+      const compiled = compileZML(raw);
+
+      showToast('Deploying to local ZothNet daemon at :9900...');
+
+      try {
+        const res = await fetch('http://127.0.0.1:9900/api/apps/save', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            slug: slug,
+            name: name,
+            description: desc,
+            html: compiled
+          })
+        });
+
+        if (res.ok) {
+          showToast(`[✓] Successfully published to zoth://${slug}!`);
+        } else {
+          showToast(`Daemon replied: ${res.status}. Ensure ZothNet is active.`);
+        }
+      } catch (err) {
+        showToast(`Daemon not responding at :9900. Copied raw ZML instead!`);
+        navigator.clipboard.writeText(raw);
+      }
+    }
+
+    function copySolanaTip() {
+      const addr = 'GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK';
+      navigator.clipboard.writeText(addr).then(() => {
+        showToast('Copied Solana tip address: ' + addr.substring(0, 8) + '...');
+      });
+    }
+
+    function copySnippet(btn) {
+      const code = btn.parentElement.querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+      });
+    }
+
+    // Initialize default preset on load
+    loadPreset('store');
+  </script>
+</body>
+</html>

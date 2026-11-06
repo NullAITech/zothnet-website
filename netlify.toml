@@ -8,6 +8,16 @@
   publish = "public"
 
 [[redirects]]
+  from = "/zml"
+  to = "/zml/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/zml/*"
+  to = "/zml/index.html"
+  status = 200
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200

@@ -1,0 +1,21 @@
+# robots.txt for ZML (Zoth Markup Language) Specification & Studio
+User-agent: *
+Allow: /
+Crawl-delay: 0
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+Sitemap: https://zothnet.nullai.tech/zml/sitemap.xml
