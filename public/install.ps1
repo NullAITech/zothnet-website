@@ -1,6 +1,6 @@
-# ==============================================================================
+﻿# ==============================================================================
 # ⚡ ZothNet Sovereign Darknet Mesh Universal Windows Installer
-# Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform
+# Engineered by 1nc0gn30 (@1nc0gn30) • NullAI Platform
 # ==============================================================================
 
 Write-Host "==================================================" -ForegroundColor DarkYellow

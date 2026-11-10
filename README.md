@@ -74,7 +74,7 @@ ZothNet highlights rendered as **mastered 60fps MP4 motion edit videos with zero
 
 ## ☕ Attribution & Support
 
-- **Engineered by**: Neal Frazier Tech ([@1nc0gn30](https://github.com/1nc0gn30)) • NullAI Platform
+- **Engineered by**: 1nc0gn30 ([@1nc0gn30](https://github.com/1nc0gn30)) • [NullAI Platform](https://nullai.tech) • [1nc0gn30.si](https://1nc0gn30.si)
 - **100% Free & Open-Access**: Zero paywalls, zero license keys.
 - **Support Us**:
   - ☕ **Buy Us a Coffee (Stripe)**: [https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X](https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X)

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # ⚡ ZothNet Sovereign Darknet Mesh Universal Installer (Linux & macOS)
-# Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform
+# Engineered by 1nc0gn30 (@1nc0gn30) • NullAI Platform
 # ==============================================================================
 set -e
 

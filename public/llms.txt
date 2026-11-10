@@ -1,18 +1,20 @@
 # ZothNet: Sovereign P2P Darknet Mesh & Mobile App Engine
-> A 100% decentralized, zero-cloud communication and application mesh engineered by Neal Frazier Tech (@1nc0gn30) on the NullAI Platform.
+> A 100% decentralized, zero-cloud communication and application mesh engineered by 1nc0gn30 (@1nc0gn30) on the NullAI Platform (https://nullai.tech).
 
 ## Quick Facts
 - **Primary Domain**: https://zothnet.nullai.tech
+- **ZML Playground & Spec**: https://zothnet.nullai.tech/zml/
 - **Architecture**: Zero-dependency Go daemon, 3-Hop Sphinx mixnet, Kademlia DHT, RFC 5389 STUN NAT traversal.
 - **Constant Wire MTU**: 1,280 bytes padded frame invariant to defeat passive traffic analysis.
 - **Feeless L1 Ledger**: Vaelor account-lattice DAG (<20ms finality, $0.00 gas forever).
-- **Client Platforms**: Android APK (ARM64), Linux x86_64 standalone binary, Windows executable, macOS Apple Silicon binary.
-- **License**: 100% Open Access & Free Forever (MIT / Sovereign Public).
+- **Client Platforms**: Android APK (ARM64), Linux x86_64/ARM64 standalone binaries, Windows executable, macOS Apple Silicon & Intel binaries.
+- **License**: 100% Open Access & Free Forever (Zero Paywalls).
 
 ## Downloads & Installation
 - **Android APK**: https://zothnet.nullai.tech/downloads/zothnet-arm64.apk
 - **Linux Standalone**: https://zothnet.nullai.tech/downloads/zothnet-linux-amd64
-- **One-Line Linux Install**: `curl -sSL https://zothnet.nullai.tech/install.sh | bash`
+- **One-Line Linux/macOS Install**: `curl -fsSL https://zothnet.nullai.tech/install.sh | bash`
+- **One-Line Windows Install**: `irm https://zothnet.nullai.tech/install.ps1 | iex`
 - **GitHub**: https://github.com/1nc0gn30/zothnet
 
 ## Built-In Sovereign Apps (11 Total)
@@ -27,3 +29,13 @@
 9. **Storefront**: Decentralized merchant catalog with device Ed25519 signatures.
 10. **Ghost Notes**: 1-bit monotone amnesic scratchpad with instant local wipe.
 11. **Welcome Portal**: Darknet ping tool and ZothSDK bridge demo.
+
+## NullAI & Zoth Sovereign Ecosystem Cross-Index (2026)
+- **Zoth Studio v2 (77 Free Tools: 55 In-Browser + 22 CLI/Daemon, all 77 with public GitHub repos)**: https://zoth.nullai.tech | https://github.com/1nc0gn30/zoth-studio-v2
+- **ZothOS v3.4.0 (Debian 13 Trixie AI & Security Live OS · KDE Plasma 6 · 77 CLI Tools)**: https://zothos.nullai.tech | https://github.com/1nc0gn30/zoth-os
+- **ZothOS-Lite v1.2 (Tails-Style Amnesic Monotone RAM-Only OS & Portable ISO · 48+ Models Across 8 Providers)**: https://zothos-lite.nullai.tech | https://github.com/1nc0gn30/zothos-lite
+- **ZothNet (Zero-Cloud Encrypted Mesh Network & 3-Hop Sphinx Mixnet)**: https://zothnet.nullai.tech | https://github.com/1nc0gn30/zothnet
+- **Hermes-Zoth (Nous Hermes Multi-Agent Orchestrator & Plugin)**: https://github.com/1nc0gn30/hermes-zoth
+- **1nc0gn30 Sovereign Hub**: https://1nc0gn30.si | https://1nc0gn30.github.io | https://github.com/1nc0gn30
+- **NullAI Platform**: https://nullai.tech | https://github.com/1nc0gn30/nullai2026
+- **Support Open-Access Engineering (Buy Us a Coffee)**: https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X | Solana: `GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK`

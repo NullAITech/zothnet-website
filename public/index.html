@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ZothNet • Sovereign Darknet Mesh, 3-Hop Sphinx Mixnet & Feeless Vaelor L1 DAG</title>
   <meta name="description" content="When telecommunications fail, ZothNet routes sovereign messages, feeless payments, and encrypted files device-to-device. 100% open access, zero cloud servers. Download for Linux, Windows, macOS, and Android.">
-  <meta name="author" content="Neal Frazier Tech (@1nc0gn30)">
+  <meta name="author" content="1nc0gn30 (@1nc0gn30) • NullAI Platform">
 
   <!-- OpenGraph Metadata -->
   <meta property="og:title" content="ZothNet • Sovereign Darknet Mesh & Mobile App Engine">
   <meta property="og:description" content="Blackout-proof peer-to-peer mesh networking, 3-hop Sphinx mixnet onion routing, and feeless Vaelor L1 DAG settlement. Standalone binaries for Linux, Windows, macOS, and Android APK.">
   <meta property="og:url" content="https://zothnet.nullai.tech/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://zothnet.nullai.tech/assets/og-image.svg">
+  <meta property="og:image" content="https://zothnet.nullai.tech/og-banner.jpg">
   <meta property="og:image:alt" content="ZothNet Sovereign Darknet Mesh Architecture Overview">
 
   <!-- Twitter Card Metadata -->
@@ -21,7 +21,7 @@
   <meta name="twitter:creator" content="@1nc0gn30">
   <meta name="twitter:title" content="ZothNet • Sovereign Darknet Mesh & Mobile App Engine">
   <meta name="twitter:description" content="When cellular networks drop, ZothNet keeps you connected. 3-hop Sphinx mixnet, feeless Vaelor L1 DAG, zero cloud servers.">
-  <meta name="twitter:image" content="https://zothnet.nullai.tech/assets/og-image.svg">
+  <meta name="twitter:image" content="https://zothnet.nullai.tech/og-banner.jpg">
 
   <link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
   <link rel="manifest" href="/manifest.json">
@@ -51,13 +51,17 @@
         "description": "Zero-dependency decentralized peer-to-peer darknet mesh workstation, 3-hop Sphinx mixnet, 1,280-byte constant MTU frames, and feeless Vaelor L1 account lattice DAG.",
         "creator": {
           "@type": "Person",
-          "name": "Neal Frazier",
-          "url": "https://nealfrazier.tech",
-          "sameAs": "https://github.com/1nc0gn30"
+          "name": "1nc0gn30",
+          "url": "https://1nc0gn30.si",
+          "sameAs": [
+            "https://github.com/1nc0gn30",
+            "https://x.com/1nc0gn30",
+            "https://1nc0gn30.github.io"
+          ]
         },
         "publisher": {
           "@type": "Organization",
-          "name": "Neal Frazier Tech",
+          "name": "NullAI Platform",
           "url": "https://nullai.tech"
         },
         "offers": {
@@ -130,6 +134,11 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       background-color: var(--bg);
       background-image: radial-gradient(rgba(184, 134, 11, 0.14) 1px, transparent 1px);
@@ -139,7 +148,6 @@
       font-size: 14px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
 
     a { color: var(--g); text-decoration: none; font-weight: 700; transition: color 0.15s; }
@@ -265,7 +273,7 @@
 
     @media (max-width: 960px) {
       .hero-section {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
@@ -273,11 +281,14 @@
       display: flex;
       flex-direction: column;
       gap: 1.25rem;
+      min-width: 0;
     }
 
     .hero-pill {
       align-self: flex-start;
+      max-width: 100%;
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 0.5rem;
       padding: 4px 12px;
@@ -440,6 +451,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
       font-family: var(--font-mono);
       font-size: 10px;
       color: var(--text-dim);
@@ -448,7 +461,7 @@
     /* Bento Grid */
     .bento-grid {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
+      grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: 1.5rem;
     }
 
@@ -461,6 +474,7 @@
       display: flex;
       flex-direction: column;
       gap: 0.85rem;
+      min-width: 0;
     }
 
     .col-12 { grid-column: span 12; }
@@ -469,7 +483,8 @@
     .col-4 { grid-column: span 4; }
 
     @media (max-width: 900px) {
-      .col-8, .col-6, .col-4 { grid-column: span 12; }
+      .bento-grid { grid-template-columns: minmax(0, 1fr); }
+      .col-12, .col-8, .col-6, .col-4 { grid-column: 1 / -1; }
     }
 
     .bento-tag {
@@ -672,7 +687,7 @@
 
     .dl-options-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
       gap: 1.25rem;
     }
 
@@ -825,7 +840,8 @@
 
     .footer-links {
       display: flex;
-      gap: 1.25rem;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.25rem;
     }
   </style>
 </head>
@@ -1355,11 +1371,12 @@
     <!-- Footer -->
     <footer class="site-footer">
       <div>
-        <strong>Engineered by Neal Frazier Tech (@1nc0gn30)</strong> • NullAI Platform
+        <strong>Engineered by 1nc0gn30 (<a href="https://github.com/1nc0gn30" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">@1nc0gn30</a>)</strong> • <a href="https://nullai.tech" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">NullAI Platform</a>
       </div>
       <div class="footer-links">
         <a href="/zml/">ZML Language Spec</a>
-        <a href="https://nullai.tech" target="_blank" rel="noopener">NullAI Tech</a>
+        <a href="https://1nc0gn30.si" target="_blank" rel="noopener">1nc0gn30.si</a>
+        <a href="https://nullai.tech" target="_blank" rel="noopener">NullAI Platform</a>
         <a href="https://github.com/1nc0gn30/zothnet" target="_blank" rel="noopener">GitHub</a>
         <a href="/llms.txt">llms.txt</a>
         <a href="/sitemap.xml">Sitemap</a>

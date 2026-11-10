@@ -38,4 +38,4 @@ The visual language pairs high-craft Ivory/Alabaster `#FAF8F3` and Gold `#B8860B
   - *Get Linux AppImage / Standalone*
   - *Test Live at zothnet.nullai.tech*
 - **Final Tagline**: *"Your Network. Your Hardware. Sovereign Forever."*
-- **Attribution**: *Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform*
+- **Attribution**: *Engineered by 1nc0gn30 (@1nc0gn30) • NullAI Platform*
