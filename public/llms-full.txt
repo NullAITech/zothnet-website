@@ -23,5 +23,5 @@ Website: https://zothnet.nullai.tech | ZML IDE: https://zothnet.nullai.tech/zml/
 ## 4. Client Platforms & Ecosystem Parity
 - **Android**: Signed APK running native Go arm64 daemon inside an isolated background service with an embedded WebKit UI (`downloads/zothnet-arm64.apk`).
 - **Linux**: Standalone ELF executable running web dashboard on `http://127.0.0.1:9900` (`downloads/zothnet-linux-amd64`), pre-integrated into **ZothOS v3.4.0** (`https://zothos.nullai.tech`) and **ZothOS-Lite v1.2** (`https://zothos-lite.nullai.tech`).
-- **Web**: In-browser simulator and workstation directly at `https://zothnet.nullai.tech`, plus **Zoth Studio v2** (`https://zoth.nullai.tech` — 77 free tools: 55 in-browser + 22 CLI/daemon, all 77 with public GitHub repos) and **Hermes-Zoth** (`https://github.com/1nc0gn30/hermes-zoth`).
+- **Web**: In-browser simulator and workstation directly at `https://zothnet.nullai.tech`, plus **Zoth Studio v2** (`https://zoth.nullai.tech` — 77 free tools: 55 in-browser + 22 CLI/daemon, with 74 public GitHub repositories) and **Hermes-Zoth** (`https://github.com/1nc0gn30/hermes-zoth`).
 - **Open-Access Support**: 100% free forever with zero paywalls. Optional support via Buy Us a Coffee (`https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X`) or Solana (`GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK`).

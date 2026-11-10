@@ -31,7 +31,7 @@
 11. **Welcome Portal**: Darknet ping tool and ZothSDK bridge demo.
 
 ## NullAI & Zoth Sovereign Ecosystem Cross-Index (2026)
-- **Zoth Studio v2 (77 Free Tools: 55 In-Browser + 22 CLI/Daemon, all 77 with public GitHub repos)**: https://zoth.nullai.tech | https://github.com/1nc0gn30/zoth-studio-v2
+- **Zoth Studio v2 (77 Free Tools: 55 In-Browser + 22 CLI/Daemon, with 74 public GitHub repositories)**: https://zoth.nullai.tech | https://github.com/1nc0gn30/zoth-studio-v2
 - **ZothOS v3.4.0 (Debian 13 Trixie AI & Security Live OS · KDE Plasma 6 · 77 CLI Tools)**: https://zothos.nullai.tech | https://github.com/1nc0gn30/zoth-os
 - **ZothOS-Lite v1.2 (Tails-Style Amnesic Monotone RAM-Only OS & Portable ISO · 48+ Models Across 8 Providers)**: https://zothos-lite.nullai.tech | https://github.com/1nc0gn30/zothos-lite
 - **ZothNet (Zero-Cloud Encrypted Mesh Network & 3-Hop Sphinx Mixnet)**: https://zothnet.nullai.tech | https://github.com/1nc0gn30/zothnet
