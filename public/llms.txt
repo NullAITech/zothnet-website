@@ -15,7 +15,7 @@
 - **Linux Standalone**: https://zothnet.nullai.tech/downloads/zothnet-linux-amd64
 - **One-Line Linux/macOS Install**: `curl -fsSL https://zothnet.nullai.tech/install.sh | bash`
 - **One-Line Windows Install**: `irm https://zothnet.nullai.tech/install.ps1 | iex`
-- **GitHub**: https://github.com/1nc0gn30/zothnet
+- **Zoth Studio Workstation & GitHub**: https://zoth.nullai.tech/tools/zothnet | https://github.com/NullAITech/zoth-studio-v2
 
 ## Built-In Sovereign Apps (11 Total)
 1. **ZothChat**: 3-hop Sphinx mixnet onion-routed messenger with panic wipe and burn timers.
@@ -31,11 +31,12 @@
 11. **Welcome Portal**: Darknet ping tool and ZothSDK bridge demo.
 
 ## NullAI & Zoth Sovereign Ecosystem Cross-Index (2026)
-- **Zoth Studio v2 (77 Free Tools: 55 In-Browser + 22 CLI/Daemon, with 74 public GitHub repositories)**: https://zoth.nullai.tech | https://github.com/1nc0gn30/zoth-studio-v2
-- **ZothOS v3.4.0 (Debian 13 Trixie AI & Security Live OS · KDE Plasma 6 · 77 CLI Tools)**: https://zothos.nullai.tech | https://github.com/1nc0gn30/zoth-os
-- **ZothOS-Lite v1.2 (Tails-Style Amnesic Monotone RAM-Only OS & Portable ISO · 48+ Models Across 8 Providers)**: https://zothos-lite.nullai.tech | https://github.com/1nc0gn30/zothos-lite
-- **ZothNet (Zero-Cloud Encrypted Mesh Network & 3-Hop Sphinx Mixnet)**: https://zothnet.nullai.tech | https://github.com/1nc0gn30/zothnet
+- **Zoth Studio v2 (77 Free Tools: 55 In-Browser + 22 CLI/Daemon, with 74 public GitHub repositories)**: https://zoth.nullai.tech | https://github.com/NullAITech/zoth-studio-v2
+- **ZothOS v3.4.0 (Sovereign AI Linux Workstation · Debian 13 Trixie · KDE Plasma 6 · 23 Daemons · 77 Preloaded Tools)**: https://zothos.nullai.tech | https://github.com/NullAITech/zoth-os
+- **ZothOS-Lite v1.2 (Amnesic Monotone `#F7F7F4` / `#000000` Live USB/ISO OS · 56 Curated Models Across 8 Providers · `toram` RAM-Only · Universal x86_64)**: https://zothos-lite.nullai.tech | https://github.com/1nc0gn30/zothos-lite
+- **Zoth Civilization v3.0 (23 Pantheon Agents · 22-Key Sanctuary · Imperator Quests · DeepSeek Flash × Hermes BYOK)**: https://zoth-civilization.netlify.app
+- **ZothNet (Zero-Cloud Encrypted Mesh Network & 3-Hop Sphinx Mixnet)**: https://zothnet.nullai.tech | https://zoth.nullai.tech/tools/zothnet
 - **Hermes-Zoth (Nous Hermes Multi-Agent Orchestrator & Plugin)**: https://github.com/1nc0gn30/hermes-zoth
 - **1nc0gn30 Sovereign Hub**: https://1nc0gn30.si | https://1nc0gn30.github.io | https://github.com/1nc0gn30
-- **NullAI Platform**: https://nullai.tech | https://github.com/1nc0gn30/nullai2026
+- **NullAI Platform**: https://nullai.tech | https://github.com/NullAITech
 - **Support Open-Access Engineering (Buy Us a Coffee)**: https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X | Solana: `GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK`
