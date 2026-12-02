@@ -1121,10 +1121,10 @@
       <div class="download-workstation">
         <!-- Tab Bar -->
         <div class="download-tab-bar">
-          <button class="dl-tab-btn active" id="tab-btn-linux" onclick="switchDownloadTab('linux')">🐧 Linux (x86_64 / ARM64)</button>
-          <button class="dl-tab-btn" id="tab-btn-windows" onclick="switchDownloadTab('windows')">🪟 Windows (x64)</button>
-          <button class="dl-tab-btn" id="tab-btn-macos" onclick="switchDownloadTab('macos')">🍏 macOS (Apple Silicon / Intel)</button>
-          <button class="dl-tab-btn" id="tab-btn-android" onclick="switchDownloadTab('android')">📱 Android (APK &amp; CLI)</button>
+          <button class="dl-tab-btn active" id="tab-btn-linux" data-action="dltab" data-platform="linux">🐧 Linux (x86_64 / ARM64)</button>
+          <button class="dl-tab-btn" id="tab-btn-windows" data-action="dltab" data-platform="windows">🪟 Windows (x64)</button>
+          <button class="dl-tab-btn" id="tab-btn-macos" data-action="dltab" data-platform="macos">🍏 macOS (Apple Silicon / Intel)</button>
+          <button class="dl-tab-btn" id="tab-btn-android" data-action="dltab" data-platform="android">📱 Android (APK &amp; CLI)</button>
         </div>
 
         <!-- Panel 1: Linux -->
@@ -1136,7 +1136,7 @@
               <p class="bento-desc" style="font-size:13px;">Universal standalone binary for Ubuntu, Debian, Arch, Fedora, and ZothOS.</p>
               <div class="hash-pill">
                 <span style="overflow:hidden; text-overflow:ellipsis;">SHA256: 1a89775df5fb...de629</span>
-                <button class="btn" style="padding:2px 6px; font-size:10px;" onclick="copyHash('1a89775df5fbb16d6c7080f19c1564674945e3f733ca801fafa2948cb1ade629')">Copy</button>
+                <button class="btn" style="padding:2px 6px; font-size:10px;" data-action="copy-hash" data-hash="1a89775df5fbb16d6c7080f19c1564674945e3f733ca801fafa2948cb1ade629">Copy</button>
               </div>
               <a href="/downloads/zothnet-linux-amd64" class="btn btn-gold" style="margin-top:auto;">Download Linux x86_64 (8.1 MB)</a>
             </div>
@@ -1147,7 +1147,7 @@
               <p class="bento-desc" style="font-size:13px;">Optimized for Raspberry Pi 4/5, Orange Pi, and ARM64 servers.</p>
               <div class="hash-pill">
                 <span style="overflow:hidden; text-overflow:ellipsis;">SHA256: 4c34f9718b60...bf95f</span>
-                <button class="btn" style="padding:2px 6px; font-size:10px;" onclick="copyHash('4c34f9718b6045ec4572c3824eedca1a83744916cb51c68b25c5fa225ecbf95f')">Copy</button>
+                <button class="btn" style="padding:2px 6px; font-size:10px;" data-action="copy-hash" data-hash="4c34f9718b6045ec4572c3824eedca1a83744916cb51c68b25c5fa225ecbf95f">Copy</button>
               </div>
               <a href="/downloads/zothnet-linux-arm64" class="btn btn-dark" style="margin-top:auto;">Download Linux ARM64 (7.6 MB)</a>
             </div>
@@ -1155,7 +1155,7 @@
 
           <div class="cli-box">
             <span>curl -sSL https://zothnet.nullai.tech/install.sh | bash</span>
-            <button onclick="copyCmd('curl -sSL https://zothnet.nullai.tech/install.sh | bash')">Copy 1-Liner</button>
+            <button data-action="copy-cmd" data-cmd="curl -sSL https://zothnet.nullai.tech/install.sh | bash">Copy 1-Liner</button>
           </div>
         </div>
 
@@ -1168,7 +1168,7 @@
               <p class="bento-desc" style="font-size:13px;">Portable zero-install binary. Launches local daemon and web workstation at <code>:9900</code>.</p>
               <div class="hash-pill">
                 <span style="overflow:hidden; text-overflow:ellipsis;">SHA256: e6e9c930a6e7...18aee</span>
-                <button class="btn" style="padding:2px 6px; font-size:10px;" onclick="copyHash('e6e9c930a6e7bbf05820f94a600b69d08da217a20628b02ed161093e8c118aee')">Copy</button>
+                <button class="btn" style="padding:2px 6px; font-size:10px;" data-action="copy-hash" data-hash="e6e9c930a6e7bbf05820f94a600b69d08da217a20628b02ed161093e8c118aee">Copy</button>
               </div>
               <a href="/downloads/zothnet-windows-amd64.exe" class="btn btn-gold" style="margin-top:auto;">Download Windows x64 .exe (8.4 MB)</a>
             </div>
@@ -1176,7 +1176,7 @@
 
           <div class="cli-box">
             <span>iwr -useb https://zothnet.nullai.tech/install.ps1 | iex</span>
-            <button onclick="copyCmd('iwr -useb https://zothnet.nullai.tech/install.ps1 | iex')">Copy PowerShell</button>
+            <button data-action="copy-cmd" data-cmd="iwr -useb https://zothnet.nullai.tech/install.ps1 | iex">Copy PowerShell</button>
           </div>
         </div>
 
@@ -1189,7 +1189,7 @@
               <p class="bento-desc" style="font-size:13px;">Native Mach-O binary optimized for Apple Silicon hardware.</p>
               <div class="hash-pill">
                 <span style="overflow:hidden; text-overflow:ellipsis;">SHA256: a46490235d77...1d313</span>
-                <button class="btn" style="padding:2px 6px; font-size:10px;" onclick="copyHash('a46490235d77b425269fe89bae59d5f608635d00c49e3c68f89ec47036b1d313')">Copy</button>
+                <button class="btn" style="padding:2px 6px; font-size:10px;" data-action="copy-hash" data-hash="a46490235d77b425269fe89bae59d5f608635d00c49e3c68f89ec47036b1d313">Copy</button>
               </div>
               <a href="/downloads/zothnet-darwin-arm64" class="btn btn-gold" style="margin-top:auto;">Download Apple Silicon (7.7 MB)</a>
             </div>
@@ -1200,7 +1200,7 @@
               <p class="bento-desc" style="font-size:13px;">Native 64-bit Mach-O binary for Intel-based MacBooks and iMacs.</p>
               <div class="hash-pill">
                 <span style="overflow:hidden; text-overflow:ellipsis;">SHA256: 6aff83640f2c...228f4</span>
-                <button class="btn" style="padding:2px 6px; font-size:10px;" onclick="copyHash('6aff83640f2cb50c76f7fa2d08fe5183d2d2704c0b1e8c1846338c4b4d8228f4')">Copy</button>
+                <button class="btn" style="padding:2px 6px; font-size:10px;" data-action="copy-hash" data-hash="6aff83640f2cb50c76f7fa2d08fe5183d2d2704c0b1e8c1846338c4b4d8228f4">Copy</button>
               </div>
               <a href="/downloads/zothnet-darwin-amd64" class="btn btn-dark" style="margin-top:auto;">Download macOS Intel (8.3 MB)</a>
             </div>
@@ -1208,7 +1208,7 @@
 
           <div class="cli-box">
             <span>curl -sSL https://zothnet.nullai.tech/install.sh | bash</span>
-            <button onclick="copyCmd('curl -sSL https://zothnet.nullai.tech/install.sh | bash')">Copy 1-Liner</button>
+            <button data-action="copy-cmd" data-cmd="curl -sSL https://zothnet.nullai.tech/install.sh | bash">Copy 1-Liner</button>
           </div>
         </div>
 
@@ -1221,7 +1221,7 @@
               <p class="bento-desc" style="font-size:13px;">Direct sideloadable APK with background Foreground Service, non-squished top bar, 5 Regular Joe use case field guide, and full mobile UI. Zero Google Play services required.</p>
               <div class="hash-pill">
                 <span style="overflow:hidden; text-overflow:ellipsis;">SHA256: 8c40ec11d54f...e5818</span>
-                <button class="btn" style="padding:2px 6px; font-size:10px;" onclick="copyHash('8c40ec11d54f096c233313b139362117e4cd1715084d75d6279c3bb1452e5818')">Copy</button>
+                <button class="btn" style="padding:2px 6px; font-size:10px;" data-action="copy-hash" data-hash="8c40ec11d54f096c233313b139362117e4cd1715084d75d6279c3bb1452e5818">Copy</button>
               </div>
               <a href="/downloads/zothnet-arm64.apk" class="btn btn-gold" style="margin-top:auto;">Download Android APK (9.1 MB)</a>
             </div>
@@ -1232,7 +1232,7 @@
               <p class="bento-desc" style="font-size:13px;">Direct position-independent executable for Termux, rooted environments, and embedded ARM64 boards.</p>
               <div class="hash-pill">
                 <span style="overflow:hidden; text-overflow:ellipsis;">SHA256: 9de1c2935bc9...b2922</span>
-                <button class="btn" style="padding:2px 6px; font-size:10px;" onclick="copyHash('9de1c2935bc92ea81d9026a1451b0722f5b840d991dfc481dad7421f11ab2922')">Copy</button>
+                <button class="btn" style="padding:2px 6px; font-size:10px;" data-action="copy-hash" data-hash="9de1c2935bc92ea81d9026a1451b0722f5b840d991dfc481dad7421f11ab2922">Copy</button>
               </div>
               <a href="/downloads/zothnet-android-arm64" class="btn btn-dark" style="margin-top:auto;">Download Android CLI (8.3 MB)</a>
             </div>
@@ -1362,7 +1362,7 @@
         <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener" class="btn btn-gold">
           ☕ Buy Us a Coffee (Stripe Direct)
         </a>
-        <button class="btn" onclick="navigator.clipboard.writeText('GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK'); alert('Copied Solana tip address: GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK');">
+        <button class="btn" data-action="copy-sol">
           ◎ Solana Tip
         </button>
       </div>
@@ -1590,6 +1590,22 @@
       if (activePanel) activePanel.classList.add('active');
     };
 
+    function copyTextGuarded(text, label) {
+      if (!navigator.clipboard) { alert('Clipboard unavailable in this browser.'); return; }
+      navigator.clipboard.writeText(text).then(function () { alert(label); }).catch(function () {});
+    }
+    function escHtml(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    document.addEventListener('click', function (ev) {
+      var el = ev.target && ev.target.closest ? ev.target.closest('[data-action]') : null;
+      if (!el) return;
+      var a = el.getAttribute('data-action');
+      if (a === 'dltab') { window.switchDownloadTab(el.getAttribute('data-platform')); }
+      else if (a === 'copy-hash') { var h = el.getAttribute('data-hash'); copyTextGuarded(h, 'Copied SHA-256 Digest: ' + h); }
+      else if (a === 'copy-cmd') { copyTextGuarded(el.getAttribute('data-cmd'), 'Copied installer command!'); }
+      else if (a === 'copy-sol') { copyTextGuarded('GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK', 'Copied Solana tip address!'); }
+    });
     window.copyHash = function(hash) {
       navigator.clipboard.writeText(hash).then(() => alert('Copied SHA-256 Digest: ' + hash));
     };
@@ -1927,7 +1943,7 @@
           '<div style="padding:6px; background:#E8F5E9; border:1px solid #1E7B49; border-radius:4px;">[1] Origin encrypted 1,280B Sphinx frame with Hop-1 ECDH key</div>' +
           '<div style="padding:6px; background:#FFF9E6; border:1px solid #B8860B; border-radius:4px;">[2] Relay-Alpha peeled Layer 1 -> Forwarded to Relay-Beta (127.0.0.1:41200)</div>' +
           '<div style="padding:6px; background:#E8F5E9; border:1px solid #1E7B49; border-radius:4px;">[3] Relay-Beta peeled Layer 2 -> Delivered to Exit-Charlie without sender IP leak!</div>' +
-          '<div style="padding:8px; background:#FFF; border:2px solid #1E1B18; border-radius:6px; font-weight:bold;">Decrypted Payload: "' + msg + '"</div>';
+          '<div style="padding:8px; background:#FFF; border:2px solid #1E1B18; border-radius:6px; font-weight:bold;">Decrypted Payload: "' + escHtml(msg) + '"</div>';
       });
 
       document.getElementById('btn-gen-keycard')?.addEventListener('click', () => {
