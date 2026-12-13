@@ -1,42 +1,50 @@
-# ZothNet: Sovereign P2P Darknet Mesh & Mobile App Engine
-> A 100% decentralized, zero-cloud communication and application mesh engineered by 1nc0gn30 (@1nc0gn30) on the NullAI Platform (https://nullai.tech).
+# ZothNet v1.3.0: Multi-Circuit Sphinx 1,280B Mixnet, SOCKS5 Onion Proxy & Sovereign Mesh
+> A 100% decentralized, zero-cloud communication and application mesh engineered by Neal Frazier Tech (@1nc0gn30) on the NullAI Platform (https://nullai.tech).
+> Last Verified: 2026-12-13
 
-## Quick Facts
+## Quick Facts (v1.3.0)
 - **Primary Domain**: https://zothnet.nullai.tech
+- **Source Repository**: https://github.com/1nc0gn30/zothnet
 - **ZML Playground & Spec**: https://zothnet.nullai.tech/zml/
-- **Architecture**: Zero-dependency Go daemon, 3-Hop Sphinx mixnet, Kademlia DHT, RFC 5389 STUN NAT traversal.
-- **Constant Wire MTU**: 1,280 bytes padded frame invariant to defeat passive traffic analysis.
-- **Feeless L1 Ledger**: Vaelor account-lattice DAG (<20ms finality, $0.00 gas forever).
-- **Client Platforms**: Android APK (ARM64), Linux x86_64/ARM64 standalone binaries, Windows executable, macOS Apple Silicon & Intel binaries.
+- **Mixnet Architecture**: Zero-dependency Go daemon (`v1.3.0`), **3-hop / 5-hop / Direct Sphinx 1,280B multi-circuit mixnet**, **60-day pinned entry guard**, **per-domain stream isolation**, **atomic New Identity**, Kademlia DHT, and RFC 5389 STUN NAT traversal.
+- **Pluggable Transports & Traffic Analysis Defense**: **ChaCha-OBFS4**, **TLS 1.3 Mimic**, and **QUIC-Noise** pluggable transports paired with constant **1,280-byte wire MTU** frames and **adaptive cover-traffic chaff**.
+- **Onion Proxy & Browser Shield**: **RFC 1928 loopback SOCKS5 proxy (`--socks5`)** with per-domain circuit isolation & DNS-leak guard, plus **Security Shield Zero-JS mode**.
+- **Feeless L1 Ledger**: **Vaelor L1 account-lattice DAG** (<20ms finality, $0.00 gas forever).
+- **MCP Agent Integration**: **15 MCP tools** (`zothnet mcp`) exposing mixnet status, circuit rotation, SOCKS5 controls, ZNS, Vaelor DAG, and mesh operations to autonomous coding agents.
+- **Client Platforms**: Linux x86_64/ARM64, Windows x64, macOS Apple Silicon & Intel, Android ARM64/ARMv7 CLI binaries (`v1.3.0`), and native Android ARM64 APK.
 - **License**: 100% Open Access & Free Forever (Zero Paywalls).
 
-## Downloads & Installation
-- **Android APK**: https://zothnet.nullai.tech/downloads/zothnet-arm64.apk
-- **Linux Standalone**: https://zothnet.nullai.tech/downloads/zothnet-linux-amd64
+## Downloads & Installation (Verified SHA-256)
+- **SHA-256 Checksums**: https://zothnet.nullai.tech/downloads/SHA256SUMS.txt
+- **Linux x86_64 (`8.3 MB`)**: https://zothnet.nullai.tech/downloads/zothnet-linux-amd64
+- **Linux ARM64 (`7.7 MB`)**: https://zothnet.nullai.tech/downloads/zothnet-linux-arm64
+- **Windows x64 (`8.5 MB`)**: https://zothnet.nullai.tech/downloads/zothnet-windows-amd64.exe
+- **macOS ARM64 (`7.9 MB`)**: https://zothnet.nullai.tech/downloads/zothnet-darwin-arm64
+- **macOS Intel (`8.4 MB`)**: https://zothnet.nullai.tech/downloads/zothnet-darwin-amd64
+- **Android APK (`3.1 MB`)**: https://zothnet.nullai.tech/downloads/zothnet-arm64.apk
+- **Android CLI ARM64 (`7.7 MB`) / ARMv7 (`8.0 MB`)**: https://zothnet.nullai.tech/downloads/zothnet-android-arm64 | https://zothnet.nullai.tech/downloads/zothnet-android-armv7
 - **One-Line Linux/macOS Install**: `curl -fsSL https://zothnet.nullai.tech/install.sh | bash`
 - **One-Line Windows Install**: `irm https://zothnet.nullai.tech/install.ps1 | iex`
-- **Zoth Studio Workstation & GitHub**: https://zoth.nullai.tech/tools/zothnet | https://github.com/NullAITech/zoth-studio-v2
 
-## Built-In Sovereign Apps (11 Total)
-1. **ZothChat**: 3-hop Sphinx mixnet onion-routed messenger with panic wipe and burn timers.
+## Built-In Sovereign ZothApps (11 Total)
+1. **ZothChat**: Multi-circuit 3/5-hop Sphinx mixnet onion-routed messenger with panic wipe and burn timers.
 2. **ZothWallet**: Feeless Vaelor L1 DAG explorer and instant P2P settlement.
 3. **ZothVault**: Client-side AES-256-GCM encrypted notebook and credentials vault.
 4. **ZothPub**: Censorship-resistant Markdown publisher with Ed25519 author signing.
 5. **ZothDrive**: 1,280B chunked encrypted file vault with CAS Merkle swarm seeding.
-6. **ZNS**: Decentralized .zoth name service and domain registrar.
-7. **Mesh Board**: Multi-channel bulletin board over GossipSub topics (#general, #dev, #trade).
+6. **ZNS**: Decentralized `.zoth` name service and domain registrar.
+7. **Mesh Board**: Multi-channel bulletin board over GossipSub topics (`#general`, `#dev`, `#trade`).
 8. **ZothRadio**: Cybernetic generative ambient synthesizer and WebAudio drone player.
 9. **Storefront**: Decentralized merchant catalog with device Ed25519 signatures.
 10. **Ghost Notes**: 1-bit monotone amnesic scratchpad with instant local wipe.
 11. **Welcome Portal**: Darknet ping tool and ZothSDK bridge demo.
 
 ## NullAI & Zoth Sovereign Ecosystem Cross-Index (2026)
-- **Zoth Studio v2 (77 Free Tools: 55 In-Browser + 22 CLI/Daemon, with 74 public GitHub repositories)**: https://zoth.nullai.tech | https://github.com/NullAITech/zoth-studio-v2
-- **ZothOS v3.4.0 (Sovereign AI Linux Workstation · Debian 13 Trixie · KDE Plasma 6 · 23 Daemons · 77 Preloaded Tools)**: https://zothos.nullai.tech | https://github.com/NullAITech/zoth-os
-- **ZothOS-Lite v1.2 (Amnesic Monotone `#F7F7F4` / `#000000` Live USB/ISO OS · 56 Curated Models Across 8 Providers · `toram` RAM-Only · Universal x86_64)**: https://zothos-lite.nullai.tech | https://github.com/1nc0gn30/zothos-lite
-- **Zoth Civilization v3.0 (23 Pantheon Agents · 22-Key Sanctuary · Imperator Quests · DeepSeek Flash × Hermes BYOK)**: https://zoth-civilization.netlify.app
-- **ZothNet (Zero-Cloud Encrypted Mesh Network & 3-Hop Sphinx Mixnet)**: https://zothnet.nullai.tech | https://zoth.nullai.tech/tools/zothnet
-- **Hermes-Zoth (Nous Hermes Multi-Agent Orchestrator & Plugin)**: https://github.com/1nc0gn30/hermes-zoth
-- **1nc0gn30 Sovereign Hub**: https://1nc0gn30.si | https://1nc0gn30.github.io | https://github.com/1nc0gn30
+- **ZothNet v1.3.0**: https://zothnet.nullai.tech | https://github.com/1nc0gn30/zothnet
+- **ZothOS v3.4.0 (`zothos-3.4-amd64.iso` · 87 Open-Access Tools · 444 Prebuilt Chroot CLI Binaries · 146 Automated Security Tests)**: https://zothos.nullai.tech | https://github.com/NullAITech/zoth-os
+- **ZothOS-Lite v1.3.0 (Dual-Boot Sandbox & ZothNet Privacy Edition · Volatile RAM `.zoth` Rotation · 3/5-Hop Sphinx + Chaff · 56 Curated Models Across 8 Providers)**: https://zothos-lite.nullai.tech | https://github.com/1nc0gn30/zothos-lite
+- **Zoth Studio v2 (87 Open-Access Tools: 43 In-Browser/WebGPU + 44 CLI/Daemon/Hybrid · 45 Workstations)**: https://zoth.nullai.tech | https://github.com/NullAITech/zoth-studio-v2
+- **Zoth Civilization (23 Pantheon Agents)**: https://zoth-civilization.netlify.app
+- **1nc0gn30 Sovereign Hub**: https://1nc0gn30.si | https://github.com/1nc0gn30
 - **NullAI Platform**: https://nullai.tech | https://github.com/NullAITech
 - **Support Open-Access Engineering (Buy Us a Coffee)**: https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X | Solana: `GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK`

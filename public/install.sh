@@ -22,7 +22,7 @@ cat << 'EOF'
  ☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵☵
 EOF
 echo -e "${RESET}"
-echo -e "${BOLD}Installing ZothNet Sovereign Darknet Mesh Daemon & Browser (v1.2.2)...${RESET}"
+echo -e "${BOLD}Installing ZothNet Sovereign Darknet Mesh Daemon & Onion Proxy (v1.3.0)...${RESET}"
 
 # 1. Detect OS and Architecture
 OS="$(uname -s)"
@@ -91,8 +91,10 @@ fi
 echo -e "\n${GREEN}${BOLD}[✓] ZothNet installed successfully!${RESET}"
 echo -e "Binary location: ${GOLD}${TARGET_BIN}${RESET}"
 echo -e "\nMake sure ${GOLD}${TARGET_DIR}${RESET} is in your PATH."
-echo -e "To launch the sovereign daemon and open your web workstation:"
-echo -e "    ${GOLD}zothnet run${RESET}"
+echo -e "To launch the sovereign daemon with loopback SOCKS5 onion proxy:"
+echo -e "    ${GOLD}zothnet run --socks5 127.0.0.1:19281${RESET}"
+echo -e "To launch the 15-tool Model Context Protocol (MCP) stdio server:"
+echo -e "    ${GOLD}zothnet mcp${RESET}"
 echo -e "To launch the live terminal telemetry monitor:"
 echo -e "    ${GOLD}zothnet monitor${RESET}"
 echo -e "\nOr open in your browser directly: ${GOLD}http://127.0.0.1:9900${RESET}\n"

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import http from 'node:http';
 import { execFileSync } from 'node:child_process';
@@ -174,4 +175,28 @@ test('guardrail: HTML tag balance and image alt accessibility', () => {
   for (const [imgTag] of imgs) {
     assert.match(imgTag, /\balt="[^"]+"/i, `<img> missing non-empty alt attribute: ${imgTag}`);
   }
+});
+
+test('guardrail: v1.3.0 SHA256SUMS.txt matches on-disk binaries and public/index.html with zero drift', () => {
+  const html = readText('public/index.html');
+  const sumsRaw = readText('public/downloads/SHA256SUMS.txt').trim();
+  const lines = sumsRaw.split(/\r?\n/).filter(Boolean);
+  assert.ok(lines.length >= 8, `Expected at least 8 entries in SHA256SUMS.txt, got ${lines.length}`);
+
+  for (const line of lines) {
+    const m = line.match(/^([0-9a-f]{64})\s+(\S+)$/);
+    assert.ok(m, `Invalid SHA256SUMS.txt line: ${line}`);
+    const [, expectedHash, filename] = m;
+    const binPath = path.join(PUBLIC, 'downloads', filename);
+    assert.ok(fs.existsSync(binPath), `Missing download binary: ${filename}`);
+    const actualHash = crypto.createHash('sha256').update(fs.readFileSync(binPath)).digest('hex');
+    assert.equal(actualHash, expectedHash, `On-disk SHA-256 mismatch for ${filename}`);
+    assert.ok(html.includes(`data-hash="${expectedHash}"`), `public/index.html missing exact data-hash for ${filename}`);
+    assert.ok(html.includes(`/downloads/${filename}`), `public/index.html missing download link for ${filename}`);
+  }
+
+  assert.ok(html.includes('"softwareVersion": "1.3.0"'), 'JSON-LD softwareVersion must be 1.3.0');
+  assert.ok(html.includes('https://github.com/1nc0gn30/zothnet'), 'GitHub CTA must point to 1nc0gn30/zothnet');
+  assert.ok(!html.includes('1.2.2'), 'public/index.html must not contain stale 1.2.2 version strings');
+  execFileSync('bash', ['-n', path.join(PUBLIC, 'install.sh')]);
 });
