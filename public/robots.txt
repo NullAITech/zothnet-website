@@ -22,4 +22,4 @@ User-agent: Applebot
 Allow: /
 Crawl-delay: 0
 
-Sitemap: https://zothnet.nullai.tech/sitemap.xml
+Sitemap: https://zoth.tech/net/sitemap.xml

@@ -46,11 +46,11 @@ elif [ "$OS" = "Darwin" ]; then
   fi
 else
   echo -e "${RED}[!] Unsupported operating system: ${OS}.${RESET}"
-  echo -e "For Windows, run: ${GOLD}iwr -useb https://zothnet.nullai.tech/install.ps1 | iex${RESET}"
+  echo -e "For Windows, run: ${GOLD}iwr -useb https://zoth.tech/net/install.ps1 | iex${RESET}"
   exit 1
 fi
 
-BIN_URL="https://zothnet.nullai.tech/downloads/${BIN_NAME}"
+BIN_URL="https://zoth.tech/net/downloads/${BIN_NAME}"
 echo -e "[*] Detected platform: ${GOLD}${OS} (${ARCH})${RESET} -> Downloading ${BIN_NAME}..."
 
 # 2. Target installation directory

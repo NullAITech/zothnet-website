@@ -1,55 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://zothnet.nullai.tech/</loc>
+    <loc>https://zoth.tech/net/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://zothnet.nullai.tech/zml/</loc>
+    <loc>https://zoth.tech/net/zml/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://zothnet.nullai.tech/install.sh</loc>
+    <loc>https://zoth.tech/net/install.sh</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://zothnet.nullai.tech/install.ps1</loc>
+    <loc>https://zoth.tech/net/install.ps1</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://zothnet.nullai.tech/downloads/SHA256SUMS.txt</loc>
+    <loc>https://zoth.tech/net/downloads/SHA256SUMS.txt</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://zothnet.nullai.tech/downloads/zothnet-arm64.apk</loc>
+    <loc>https://zoth.tech/net/downloads/zothnet-arm64.apk</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://zothnet.nullai.tech/downloads/zothnet-linux-amd64</loc>
+    <loc>https://zoth.tech/net/downloads/zothnet-linux-amd64</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://zothnet.nullai.tech/llms.txt</loc>
+    <loc>https://zoth.tech/net/llms.txt</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zothnet.nullai.tech/llms-full.txt</loc>
+    <loc>https://zoth.tech/net/llms-full.txt</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

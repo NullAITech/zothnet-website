@@ -1,6 +1,6 @@
 # ZothNet v1.3.0: Complete Technical Architecture & Sovereign Protocol Specification
 Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform (https://nullai.tech | https://1nc0gn30.si)
-Website: https://zothnet.nullai.tech | Source: https://github.com/1nc0gn30/zothnet | ZML IDE: https://zothnet.nullai.tech/zml/
+Website: https://zoth.tech/net | Source: https://github.com/1nc0gn30/zothnet | ZML IDE: https://zoth.tech/net/zml/
 Last Verified: 2026-12-13
 
 ## 1. Multi-Circuit Sphinx 1,280B Mixnet & Pluggable Transports (v1.3.0)
@@ -23,7 +23,7 @@ Last Verified: 2026-12-13
 - **15 MCP Tools (`zothnet mcp`)**: Native Model Context Protocol stdio JSON-RPC 2.0 server letting autonomous coding agents query mixnet health, rotate circuits/identity, manage SOCKS5 proxy routing, resolve `.zoth` names, and dispatch Vaelor DAG transfers.
 
 ## 4. Client Platforms, Exact v1.3.0 Checksums & Ecosystem Parity
-- **SHA-256 Manifest**: `https://zothnet.nullai.tech/downloads/SHA256SUMS.txt`
+- **SHA-256 Manifest**: `https://zoth.tech/net/downloads/SHA256SUMS.txt`
   - `zothnet-linux-amd64` (8,679,586 bytes / 8.3 MB): `85c1821d56801f8b7121bdc89a8016bd147317dac9b1e0b7184f3de9db60ac17`
   - `zothnet-linux-arm64` (8,061,090 bytes / 7.7 MB): `47fc4f2decc111f5e316eca36011cff899612c26e74ea18227a150b46db68c73`
   - `zothnet-windows-amd64.exe` (8,923,648 bytes / 8.5 MB): `1792b167fe094939ca874c6afb094f423820b7515e4939fd463eeabcae424f2c`
@@ -32,5 +32,5 @@ Last Verified: 2026-12-13
   - `zothnet-arm64.apk` (3,281,827 bytes / 3.1 MB): `f81ecd8fea50f2a1b72bee6cce7cac8e85b9bcba5c7806e2fb9bc889bebf8304`
   - `zothnet-android-arm64` (8,061,090 bytes / 7.7 MB): `47fc4f2decc111f5e316eca36011cff899612c26e74ea18227a150b46db68c73`
   - `zothnet-android-armv7` (8,388,770 bytes / 8.0 MB): `048e5496b00de83a4a834039b66873cc4b532c436ef3594a57e020d6f73ef0cc`
-- **OS & Studio Integration**: Pre-integrated into **ZothOS v3.4.0** (`https://zothos.nullai.tech` — `zothos-3.4-amd64.iso`, 87 open-access tools, 444 prebuilt chroot CLI binaries, 146 security tests), **ZothOS-Lite v1.3.0** (`https://zothos-lite.nullai.tech` — Dual-Boot Sandbox & ZothNet Privacy Edition, volatile RAM `.zoth` rotation, 3/5-hop Sphinx + chaff toggle, `zoth-lite-net`, 56 curated models across 8 providers), and **Zoth Studio v2** (`https://zoth.nullai.tech` — 87 open-access tools across 45 workstations).
+- **OS & Studio Integration**: Pre-integrated into **ZothOS v3.4.0** (`https://zoth.tech/os` — `zothos-3.4-amd64.iso`, 87 open-access tools, 444 prebuilt chroot CLI binaries, 146 security tests), **ZothOS-Lite v1.3.0** (`https://zoth.tech/lite` — Dual-Boot Sandbox & ZothNet Privacy Edition, volatile RAM `.zoth` rotation, 3/5-hop Sphinx + chaff toggle, `zoth-lite-net`, 56 curated models across 8 providers), and **Zoth Studio v2** (`https://zoth.tech` — 87 open-access tools across 45 workstations).
 - **Open-Access Support**: 100% free forever with zero paywalls. Optional support via Buy Us a Coffee (`https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X`) or Solana (`GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK`).
