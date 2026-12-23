@@ -7,7 +7,7 @@
 > **Official Public Web App, Interactive 3D Multi-Circuit Mixnet Topology, ZML IDE Studio, and Verified v1.3.0 Release Hub**
 
 [![Live Custom Domain](https://img.shields.io/badge/Domain-zoth.tech/net-00FFA3?style=for-the-badge&logo=google-chrome&logoColor=000)](https://zoth.tech/net)
-[![Source Repo](https://img.shields.io/badge/Source-1nc0gn30%2Fzothnet-00E5FF?style=for-the-badge&logo=github&logoColor=000)](https://github.com/1nc0gn30/zothnet)
+[![Source Repo](https://img.shields.io/badge/Source-1nc0gn30%2Fzothnet-00E5FF?style=for-the-badge&logo=github&logoColor=000)](https://github.com/NullAITech/zothnet)
 [![ZML Studio](https://img.shields.io/badge/ZML%20Studio-Live%20IDE-FFD700?style=for-the-badge&logo=visual-studio-code&logoColor=000)](https://zoth.tech/net/zml/)
 [![Release](https://img.shields.io/badge/Release-v1.3.0%20Verified-FFB800?style=for-the-badge)](https://zoth.tech/net/downloads/SHA256SUMS.txt)
 [![Multi-Platform Binaries](https://img.shields.io/badge/Binaries-Linux%20%7C%20Win%20%7C%20macOS%20%7C%20Android-7928CA?style=for-the-badge)](https://zoth.tech/net/#downloads)
@@ -64,7 +64,7 @@ All digests match [`public/downloads/SHA256SUMS.txt`](public/downloads/SHA256SUM
 ## Attribution & Open-Access Support
 
 - **Engineered by**: Neal Frazier Tech ([@1nc0gn30](https://github.com/1nc0gn30)) • [NullAI Platform](https://nullai.tech) • [1nc0gn30.si](https://1nc0gn30.si)
-- **Source Code**: [github.com/1nc0gn30/zothnet](https://github.com/1nc0gn30/zothnet)
+- **Source Code**: [github.com/NullAITech/zothnet](https://github.com/NullAITech/zothnet)
 - **100% Free & Open-Access**: Zero paywalls, zero license keys.
 - **Support Us**:
   - ☕ **Buy Us a Coffee (Stripe)**: [https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X](https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X)
